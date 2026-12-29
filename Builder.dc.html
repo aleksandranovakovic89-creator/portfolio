@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./scatter.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap">
+<script src="./image-slot.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;family=Lora:ital,wght@1,400&amp;display=swap">
+<style>.chip{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:500;color:#1f1d2b;background:#f4f0fc;border:1px solid #eef59a;border-radius:999px;padding:6px 14px;cursor:pointer;transition:opacity .45s,background .2s,border-color .2s}.chip:hover{background:#e9e1fa;border-color:#6a67f7}.scatter.stk{display:flex!important;flex-wrap:wrap;justify-content:center;gap:14px;height:auto!important}.scatter.stk .ib{position:static!important;width:130px!important;height:130px!important}@keyframes bbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.bbT{animation:bbFloat 9s ease-in-out infinite}.ib{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:500;line-height:1.2;color:#1f1d2b;border:6px solid #fff;padding:20px 18px;text-align:center;box-sizing:border-box;display:flex;cursor:pointer;box-shadow:0 8px 18px rgba(60,40,120,.14);flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .25s}.ib:hover{transform:scale(1.08)}.ib{background:#fff}.ib:nth-child(5n+1){border-radius:58% 42% 55% 45%/48% 56% 44% 52%}.ib:nth-child(5n+2){border-radius:46% 54% 42% 58%/55% 45% 55% 45%}.ib:nth-child(5n+3){border-radius:52% 48% 60% 40%/44% 58% 42% 56%}.ib:nth-child(5n+4){border-radius:42% 58% 48% 52%/52% 42% 58% 48%}.ib:nth-child(5n){border-radius:60% 40% 50% 50%/46% 54% 46% 54%}@media (prefers-reduced-motion:reduce){.bbT{animation:none!important}}section[data-screen-label],footer[data-screen-label]{background:transparent!important}a:hover{color:#4b2fc4}h1,h2,h3{font-family:'DM Serif Display',serif!important;font-weight:400!important}a[style*='999px'],button{font-family:'IBM Plex Sans',sans-serif!important}@keyframes blobM{0%,100%{border-radius:58% 42% 55% 45%/48% 56% 44% 52%}50%{border-radius:42% 58% 45% 55%/56% 42% 58% 44%}}@keyframes fbFloat{0%,100%{transform:translate(0,0)}25%{transform:translate(10px,-18px)}50%{transform:translate(-8px,-30px)}75%{transform:translate(12px,-12px)}}.fb{animation:fbFloat 8s ease-in-out infinite}.fb:hover,.fb:hover .fbb,.fb:focus-visible,.fb:focus-visible .fbb{animation-play-state:paused}.ft{opacity:0;transition:opacity .3s}.fb:hover .ft,.fb:focus-visible .ft{opacity:1}@media (prefers-reduced-motion:reduce){.fb,.fbb{animation:none!important}}body{margin:0;background:#eef59a}a{color:#202022;text-decoration:none}a:hover{color:#6a67f7}a:focus-visible,button:focus-visible{outline:2px solid #6a67f7;outline-offset:3px}::selection{background:#dcdbff}@keyframes leadPop{0%{opacity:0;transform:translateY(12px)}8%{opacity:1;transform:none;filter:blur(0)}80%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(8px);transform:scale(.97)}}</style>
+</helmet>
+<div data-nrv="1" style="font-family:'IBM Plex Sans',sans-serif;color:#1f1d2b;-webkit-font-smoothing:antialiased">
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}"><header data-site-nav="1" style="position:fixed;top:16px;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 clamp(16px,2.5vw,40px);pointer-events:none">
+    
+    <nav style="pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(60,40,120,.18);font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase">
+      <a href="Aleksandra Portfolio v5.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">About</a><a href="Reading.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Read</a><a href="Travel.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Travel</a><a href="Work.dc.html" style="background:#1f1d2b;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none">Work</a>
+    </nav>
+    
+  </header></sc-if>
+
+<sc-if value="{{ isPick }}" hint-placeholder-val="{{ true }}">
+
+<sc-if value="{{ hasPicks }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px clamp(16px,3vw,48px);background:#fff;border-top:1px solid #e3dcf5;box-shadow:0 -8px 24px rgba(60,40,120,.12)">
+  <section data-screen-label="Your tags" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;min-width:0">
+      <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#1f1d2b">You’re after</div>
+      <div data-picks="1" style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ chosen }}" as="c" hint-placeholder-count="0"><button type="button" class="chip" onClick="{{ c.remove }}" title="Remove" style="opacity:{{ c.op }}">{{ c.label }} ✕</button></sc-for>
+      </div>
+    </div>
+    <button type="button" onClick="{{ show }}" style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;white-space:nowrap" style-hover="background:#6a67f7">Go to project →</button>
+  </section>
+</div></sc-if>
+<section data-screen-label="Interests" style="padding:clamp(72px,8vw,110px) clamp(20px,5.4vw,140px) 0;display:flex;flex-direction:row;flex-wrap:wrap;gap:44px 64px;align-items:flex-start;box-sizing:border-box">
+<div class="scatter" data-tail="0" data-gap="30" data-slack="140" style="position:relative;width:100%;flex:1 1 100%;height:800px">
+<div class="bbT" data-d="440" data-pin="1" style="container-type:inline-size;position:absolute;left:0;top:0;width:440px;height:440px;box-sizing:border-box;background:#fff;border:clamp(8px,1vw,12px) solid #fcb8d8;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 24px 54px rgba(60,40,120,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:0;padding:0"><div style="width:100%;height:100%;box-sizing:border-box;padding:15cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;text-align:center"><h1 style="font-family:'DM Serif Display',serif;margin:0;font-weight:400;font-size:10.5cqw;line-height:1.05;letter-spacing:-.02em">Build your case study</h1><p style="margin:0;font-size:4cqw;line-height:1.4">Tell me what you want to see and I’ll find the case study most suited to you.</p></div></div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+  <div style="display:contents">
+    <sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="4">
+      <button type="button" class="ib" data-auto="1" data-min="110" onClick="{{ c.toggle }}" title="{{ c.desc }}" style="display:{{ c.dp }};visibility:{{ c.vis }};position:absolute;left:0;top:0;width:130px;height:130px"><span>{{ c.label }}</span><span style="font-size:18px;color:#6a67f7;line-height:1">+</span></button>
+    </sc-for>
+  </div>
+</sc-for>
+</div>
+
+</section>
+<section data-screen-label="Browse all" style="padding:0 clamp(20px,5.4vw,140px) clamp(72px,9vw,140px);display:flex;flex-direction:column;gap:clamp(28px,3vw,44px);overflow:hidden">
+  
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(36px,5vw,72px) clamp(24px,4vw,64px);padding:clamp(24px,4vw,56px) 0 clamp(40px,5vw,72px);min-height:min(70vh,640px)">
+    <div class="bbT" style="container-type:inline-size;flex:none;width:min(540px,86vw);aspect-ratio:1;box-sizing:border-box;background:#fff;border:clamp(8px,1vw,12px) solid #fcb8d8;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;box-shadow:0 24px 54px rgba(60,40,120,.2)"><div style="width:100%;height:100%;box-sizing:border-box;padding:15cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;text-align:center"><h2 style="font-family:'DM Serif Display',serif;margin:0;font-weight:400;font-size:13cqw;line-height:1.02;letter-spacing:-.02em">Browse all</h2><sc-if value="{{ browseLocked }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:4.2cqw;line-height:1.4">Projects I had time to put in here (sorry but not sorry — I do have an intense life!). Ask me for the word to open them.</p><form onSubmit="{{ submitBrowse }}" style="display:flex;flex-direction:column;align-items:center;gap:2.4cqw;width:100%"><input type="password" placeholder="The word" onInput="{{ setGatePw }}" style="font:inherit;font-size:16px;text-align:left;background:#fff;border:1px solid #b9c4c8;border-radius:10px;padding:12px 14px;outline:none;color:#1f1d2b;box-sizing:border-box;width:62%"></input><button type="submit" style="font-family:'IBM Plex Sans',sans-serif;font-size:max(13px,3cqw);font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border:0;border-radius:999px;padding:1.8cqw 5cqw;cursor:pointer" style-hover="background:#6a67f7">Come in</button></form><div style="font-size:max(13px,2.9cqw);color:#a1432f;min-height:1.2em">{{ gateErr }}</div></sc-if><sc-if value="{{ browseOpen }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:4.2cqw;line-height:1.4">Projects I had time to put in here (sorry but not sorry — I do have an intense life!)</p></sc-if></div></div><sc-if value="{{ browseOpen }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ allProjects }}" as="a" hint-placeholder-count="0">
+      <a class="fb" href="#" onClick="{{ a.open }}" style="display:block;position:relative;flex:none;width:min({{ a.sz }},78vw);aspect-ratio:1;color:#1f1d2b;text-decoration:none;animation-duration:{{ a.dur }};animation-delay:{{ a.dly }}">
+        <div class="fbb" style="position:absolute;inset:0;overflow:hidden;background:{{ a.bg }};border:clamp(6px,.7vw,10px) solid {{ a.bc }};box-shadow:0 18px 40px rgba(60,40,120,.2);animation:blobM 16s ease-in-out infinite">
+          <sc-if value="{{ a.hasCover }}" hint-placeholder-val="{{ true }}"><img ref="{{ a.ref }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ a.noCover }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:100%;height:100%"><image-slot id="{{ a.slotId }}" shape="rect" placeholder="Drop cover image"></image-slot></div></sc-if>
+          <div class="ft" style="position:absolute;inset:0;background:rgba(205,191,240,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14%;box-sizing:border-box">
+            <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px;line-height:1.4">{{ a.kicker }}</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:clamp(18px,1.8vw,26px);line-height:1.1">{{ a.title }}</div>
+          </div>
+        </div>
+      </a>
+    </sc-for></sc-if>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="All projects" style="padding:clamp(48px,6vw,96px) clamp(20px,5.4vw,140px) clamp(64px,8vw,120px);display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)">
+  <button type="button" onClick="{{ backToPick }}" style="font:inherit;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#6a67f7;background:none;border:0;padding:0;cursor:pointer;align-self:flex-start">↳ Build my own</button>
+  <h1 style="margin:0;font-weight:600;font-size:clamp(38px,5.6vw,76px);line-height:1.08;letter-spacing:-.015em;max-width:11em">All projects</h1>
+  <div style="display:flex;flex-direction:column;gap:clamp(32px,4vw,56px);max-width:1100px">
+    <sc-for list="{{ allProjects }}" as="a" hint-placeholder-count="0">
+      <a href="#" onClick="{{ a.open }}" style="display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px clamp(20px,3vw,44px);align-items:center;color:#202022">
+        <div style="aspect-ratio:16/10;background:{{ a.bg }};overflow:hidden;display:flex;align-items:center;justify-content:center"><sc-if value="{{ a.hasCover }}" hint-placeholder-val="{{ true }}"><img ref="{{ a.ref }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if><sc-if value="{{ a.noCover }}" hint-placeholder-val="{{ false }}"><div style="position:relative;width:100%;height:100%"><image-slot id="{{ a.slotId }}" shape="rect" placeholder="Drop cover image"></image-slot></div></sc-if></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:#6a67f7">{{ a.kicker }}</div>
+          <div style="font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.2">{{ a.title }}</div>
+          <div style="font-size:17px;line-height:1.55;color:#3d3d44;max-width:34em">{{ a.tagline }}</div>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isNope }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="404" style="background:#e6e5ff;min-height:85vh;box-sizing:border-box;padding:clamp(72px,10vw,150px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:28px;justify-content:center">
+  <div style="font-size:clamp(90px,18vw,260px);font-weight:700;line-height:.9;letter-spacing:-.04em;color:#6a67f7">404</div>
+  <h2 style="margin:0;font-weight:600;font-size:clamp(34px,5vw,72px);line-height:1.06;letter-spacing:-.015em;max-width:14em">Perhaps I don’t have that exact experience</h2>
+  <p style="margin:0;font-size:clamp(20px,2.2vw,28px);line-height:1.4;max-width:24em">But you hire people for who they are: the bubbly personality, the dirty hands, the texture of someone who’d rather build the thing than describe it. Come and meet me.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:14px">
+    <a href="Aleksandra Portfolio v5.dc.html" style="font-size:16px;font-weight:500;background:#202022;color:#fff;border-radius:999px;padding:14px 28px" style-hover="background:#6a67f7;color:#fff">About me →</a>
+    <button type="button" onClick="{{ backToPick }}" style="font:inherit;font-size:16px;font-weight:500;background:transparent;border:1.5px solid #202022;border-radius:999px;padding:12px 26px;cursor:pointer;color:#202022" style-hover="color:#6a67f7">Try different interests</button>
+    <button type="button" onClick="{{ openAll }}" style="font:inherit;font-size:16px;font-weight:500;background:transparent;border:1.5px solid #202022;border-radius:999px;padding:12px 26px;cursor:pointer;color:#202022" style-hover="color:#6a67f7">All projects</button>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isStory }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Story hero" style="background:{{ s.bg }};padding:clamp(72px,9vw,128px) clamp(20px,5.4vw,140px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px 28px"><a href="Work.dc.html" style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#202022;border:1.5px solid #202022;border-radius:999px;padding:10px 20px;display:inline-flex" style-hover="background:#202022;color:#fff">← What I’m creating</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ chosen }}" as="c" hint-placeholder-count="0"><span style="background:#fff;border:1px solid #cfd9dc;border-radius:999px;padding:5px 14px;font-size:15px">{{ c.label }}</span></sc-for><sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}"><span style="background:#fff;border:1px solid #cfd9dc;border-radius:999px;padding:5px 14px;font-size:15px">“{{ query }}”</span></sc-if></div>
+  <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#55555c">{{ s.kicker }}</div>
+  <h1 style="margin:0;font-weight:600;font-size:clamp(38px,5.6vw,76px);line-height:1.08;letter-spacing:-.015em;max-width:12em">{{ s.title }}</h1>
+  <p style="margin:0;font-size:clamp(26px,3.4vw,46px);line-height:1.28;max-width:22em">{{ s.tagline }}</p>
+  <sc-if value="{{ showLead }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;right:24px;bottom:24px;z-index:50;width:min(420px,calc(100vw - 48px));background:#fff;border:1px solid #cfd9dc;border-radius:24px;padding:18px 20px 18px 26px;box-shadow:0 12px 40px rgba(32,32,34,.16);display:flex;gap:16px;align-items:flex-start;box-sizing:border-box;animation:leadPop 9s ease forwards;pointer-events:auto"><p style="margin:0;font-size:18px;line-height:1.6;color:#3d3d44;flex:1">{{ s.lead }}</p><button type="button" onClick="{{ dismissLead }}" aria-label="Dismiss" title="Dismiss" style="font:inherit;font-size:20px;line-height:1;width:32px;height:32px;border-radius:50%;border:0;background:#f1f1f4;color:#55555c;cursor:pointer;flex:none" style-hover="background:#e6e5ff;color:#4a47c9">×</button></div></sc-if>
+  <sc-if value="{{ s.hasDemo }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px;max-width:1200px"><div ref="{{ demoRef }}" style="position:relative;border-radius:28px;overflow:hidden;background:#fff;border:1px solid #cfd9dc;height:min(78vh,760px);min-height:360px;max-width:100%;resize:both"><iframe src="{{ s.demoUrl }}" title="LineFlow interactive demo" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:#55555c"><span>Live prototype. Drag the corner to resize.</span><span style="display:flex;gap:20px"><button type="button" onClick="{{ demoFs }}" style="font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;color:#6a67f7;cursor:pointer">Full screen ⤢</button><a href="{{ s.demoUrl }}" target="_blank" rel="noopener" style="color:#6a67f7">New tab ↗</a></span></div></div></sc-if>
+  <sc-if value="{{ s.hasCover }}" hint-placeholder-val="{{ false }}"><div style="border-radius:28px;overflow:hidden;background:#fff;border:1px solid #cfd9dc;max-width:1200px"><img ref="{{ s.coverRef }}" alt="" style="width:100%;display:block"></div></sc-if>
+  <sc-if value="{{ s.noCover }}" hint-placeholder-val="{{ false }}"><div style="border-radius:28px;border:1.5px dashed #b9b8f0;background:#f4f4ff;color:#4a47c9;padding:44px 28px;max-width:1200px;font-size:16px">Cover image to be supplied by Ale.</div></sc-if>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 32px;max-width:1000px"><sc-for list="{{ s.meta }}" as="m" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:4px"><div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#6a67f7">{{ m.k }}</div><div style="font-size:18px;line-height:1.5">{{ m.v }}</div></div></sc-for></div>
+</section>
+
+<sc-if value="{{ s.hasWhy }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Why" style="padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px) 0;display:flex;flex-direction:column;gap:20px">
+  <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#6a67f7">Paths to success</div>
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:40em"><sc-for list="{{ s.why }}" as="w" hint-placeholder-count="3"><div style="font-size:18px;line-height:1.5"><b style="font-weight:600">{{ w.card }}</b> <span style="color:#55555c">→ {{ w.block }}</span></div></sc-for></div>
+</section>
+</sc-if>
+
+<section data-screen-label="Context" style="background:#fff;padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px">
+  <h2 style="margin:0;font-weight:500;font-size:clamp(28px,3.8vw,48px);line-height:1.12;letter-spacing:-.01em;max-width:14em">The context</h2>
+  <sc-for list="{{ s.ctxParas }}" as="cp" hint-placeholder-count="1"><p style="margin:0;font-size:18px;line-height:1.65;max-width:36em">{{ cp }}</p></sc-for>
+</section>
+
+<section data-screen-label="Outcomes" style="background:#e6e5ff;padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px">
+  <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#6a67f7">Outcomes</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px"><sc-for list="{{ s.nums }}" as="o" hint-placeholder-count="3"><div style="background:#fff;border:1px solid #cfd9dc;border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:10px"><div style="font-size:clamp(44px,5vw,72px);font-weight:700;color:#6a67f7;line-height:1">{{ o.n }}</div><div style="font-size:18px;line-height:1.5">{{ o.t }}</div></div></sc-for></div>
+</section>
+
+<sc-if value="{{ s.hasRole }}" hint-placeholder-val="{{ false }}"><section data-screen-label="My role" style="padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px"><h2 style="margin:0;font-weight:500;font-size:clamp(28px,3.8vw,48px);line-height:1.12;letter-spacing:-.01em;max-width:14em">My role</h2><sc-for list="{{ s.role }}" as="x" hint-placeholder-count="1"><p style="margin:0;font-size:18px;line-height:1.65;max-width:36em">{{ x }}</p></sc-for></section>
+</sc-if>
+
+<sc-for list="{{ s.chaptersFirst }}" as="b" hint-placeholder-count="0">
+<section style="background:{{ b.bg }};padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 80px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:22px;order:{{ b.textOrder }}">
+    <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#6a67f7">{{ b.num }}</div>
+    <h3 style="margin:0;font-weight:600;font-size:clamp(28px,3.6vw,48px);line-height:1.1;letter-spacing:-.015em">{{ b.h }}</h3>
+    <sc-for list="{{ b.paras }}" as="pp" hint-placeholder-count="1"><p style="margin:0;font-size:19px;line-height:1.65;max-width:28em">{{ pp }}</p></sc-for>
+  </div>
+  <sc-if value="{{ b.hasSlot }}" hint-placeholder-val="{{ false }}"><div style="border-radius:24px;overflow:hidden;background:#fff;border:1px solid #cfd9dc;order:{{ b.imgOrder }};aspect-ratio:4/3;position:relative"><image-slot id="{{ b.slotId }}" shape="rect" placeholder="Drop Figma image"></image-slot></div></sc-if>
+  <sc-if value="{{ b.hasImg }}" hint-placeholder-val="{{ false }}"><div style="border-radius:24px;overflow:hidden;background:#fff;border:1px solid #cfd9dc;order:{{ b.imgOrder }}"><img src="{{ b.imgUrl }}" alt="" loading="lazy" style="width:100%;display:block"></div></sc-if>
+  <sc-if value="{{ b.hasDiagram }}" hint-placeholder-val="{{ false }}"><div style="grid-column:1/-1;order:3;display:flex;flex-direction:column;gap:12px;margin-top:8px"><div style="overflow-x:auto;max-width:1724px;border-radius:20px"><svg viewBox="0 0 1724 500" style="display:block;width:100%;min-width:960px;height:auto" role="img" aria-label="Workflow from Figma to Claude Design, Claude Code and a developer review branch"><defs><marker id="fl-ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5 1.5 L10 6 L1.5 10.5" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></marker><marker id="fl-ahp" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5 1.5 L10 6 L1.5 10.5" fill="none" stroke="#6a67f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs>
+<rect x="0" y="0" width="1724" height="120" fill="#f4f4f6"></rect><text x="24" y="66" fill="#4a47c9" style="font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">Figma</text><rect x="0" y="125" width="1724" height="120" fill="#e6e5ff"></rect><text x="24" y="191" fill="#4a47c9" style="font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">Claude Design</text><rect x="0" y="250" width="1724" height="120" fill="#d4f1f7"></rect><text x="24" y="316" fill="#4a47c9" style="font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">Claude Code</text><rect x="0" y="375" width="1724" height="120" fill="#ebffb0"></rect><text x="24" y="441" fill="#4a47c9" style="font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">Dev review</text>
+<path d="M262.5 102 V165 Q262.5 185 282.5 185 H459" fill="none" stroke="#6a67f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ahp);marker-start:url(#fl-ahp);stroke-dasharray:2 7"></path>
+<text x="276.5" y="155" fill="#4a47c9" style="font:400 13px 'IBM Plex Sans',sans-serif">kept in sync</text>
+<path d="M415 60 H576 Q594 60 594 78 V139" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ah);"></path>
+<path d="M725 185 H769" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ah);"></path>
+<path d="M919 227 V237 Q919 247 929 247 H1245 Q1255 247 1255 257 V264" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ah);"></path>
+<path d="M1397 310 H1546.5 Q1564.5 310 1564.5 328 V389" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ah);"></path>
+<path d="M1255 352 V389" fill="none" stroke="#6a67f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ahp);stroke-dasharray:2 7"></path>
+<path d="M1397 435 H1441" fill="none" stroke="#6a67f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ahp);stroke-dasharray:2 7"></path>
+<g><rect x="190" y="18" width="225" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="216" y="54" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Ideate in Figma</text><text x="216" y="78" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Flows and first screens</text></g><g><rect x="463" y="143" width="262" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="489" y="179" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Teach Claude the system</text><text x="489" y="203" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Skills + design system added</text></g><g><rect x="773" y="143" width="292" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="799" y="179" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Design in Artifacts</text><text x="799" y="203" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Options built live, side by side</text></g><g><rect x="1113" y="268" width="284" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="1139" y="304" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Best option to Claude Code</text><text x="1139" y="328" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Built and refined in the repo</text></g><g><rect x="1445" y="393" width="239" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="1471" y="429" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Merged for dev review</text><text x="1471" y="453" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Feature branch on GitHub</text></g><g><rect x="1113" y="393" width="284" height="84" rx="18" fill="#fff" stroke="#6a67f7" stroke-width="1.5" style="stroke-dasharray:6 5"></rect><text x="1139" y="429" fill="#4a47c9" style="font:600 16px 'IBM Plex Sans',sans-serif">A design branch</text><text x="1139" y="453" fill="#4a47c9" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Agreed with devs, never set up</text></g>
+</svg></div><div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:#55555c">Workflow: Figma and Claude Design → Claude Code → GitHub developer review</div></div></sc-if>
+</section>
+</sc-for>
+
+<sc-if value="{{ s.noFlow }}" hint-placeholder-val="{{ true }}"><section data-screen-label="Process" style="padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px">
+  <h2 style="margin:0;font-weight:500;font-size:clamp(28px,3.8vw,48px);line-height:1.12;letter-spacing:-.01em;max-width:14em">How I worked</h2>
+  
+  <sc-if value="{{ s.noFlow }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px"><sc-for list="{{ s.steps }}" as="st" hint-placeholder-count="5"><div style="background:#fff;border:1px solid #cfd9dc;border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;position:relative"><div style="display:flex;justify-content:space-between;align-items:center"><span style="width:34px;height:34px;border-radius:50%;background:#6a67f7;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:14px;display:flex;align-items:center;justify-content:center">{{ st.n }}</span><span style="font-size:22px;color:#6a67f7">{{ st.arrow }}</span></div><div style="font-size:20px;font-weight:600;line-height:1.25">{{ st.h }}</div><div style="font-size:16px;line-height:1.5;color:#3d3d44">{{ st.t }}</div></div></sc-for></div></sc-if>
+</section></sc-if>
+
+<sc-for list="{{ s.chaptersRest }}" as="b" hint-placeholder-count="0">
+<section style="background:{{ b.bg }};padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 80px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:22px;order:{{ b.textOrder }}">
+    <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#6a67f7">{{ b.num }}</div>
+    <h3 style="margin:0;font-weight:600;font-size:clamp(28px,3.6vw,48px);line-height:1.1;letter-spacing:-.015em">{{ b.h }}</h3>
+    <sc-for list="{{ b.paras }}" as="pp" hint-placeholder-count="1"><p style="margin:0;font-size:19px;line-height:1.65;max-width:28em">{{ pp }}</p></sc-for>
+  </div>
+  <sc-if value="{{ b.hasSlot }}" hint-placeholder-val="{{ false }}"><div style="border-radius:24px;overflow:hidden;background:#fff;border:1px solid #cfd9dc;order:{{ b.imgOrder }};aspect-ratio:4/3;position:relative"><image-slot id="{{ b.slotId }}" shape="rect" placeholder="Drop Figma image"></image-slot></div></sc-if>
+  <sc-if value="{{ b.hasImg }}" hint-placeholder-val="{{ false }}"><div style="border-radius:24px;overflow:hidden;background:#fff;border:1px solid #cfd9dc;order:{{ b.imgOrder }}"><img src="{{ b.imgUrl }}" alt="" loading="lazy" style="width:100%;display:block"></div></sc-if>
+  <sc-if value="{{ b.hasDiagram }}" hint-placeholder-val="{{ false }}"><div style="grid-column:1/-1;order:3;display:flex;flex-direction:column;gap:12px;margin-top:8px"><div style="overflow-x:auto;max-width:1724px;border-radius:20px"><svg viewBox="0 0 1724 500" style="display:block;width:100%;min-width:960px;height:auto" role="img" aria-label="Workflow from Figma to Claude Design, Claude Code and a developer review branch"><defs><marker id="fl-ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5 1.5 L10 6 L1.5 10.5" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></marker><marker id="fl-ahp" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1.5 1.5 L10 6 L1.5 10.5" fill="none" stroke="#6a67f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs>
+<rect x="0" y="0" width="1724" height="120" fill="#f4f4f6"></rect><text x="24" y="66" fill="#4a47c9" style="font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">Figma</text><rect x="0" y="125" width="1724" height="120" fill="#e6e5ff"></rect><text x="24" y="191" fill="#4a47c9" style="font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">Claude Design</text><rect x="0" y="250" width="1724" height="120" fill="#d4f1f7"></rect><text x="24" y="316" fill="#4a47c9" style="font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">Claude Code</text><rect x="0" y="375" width="1724" height="120" fill="#ebffb0"></rect><text x="24" y="441" fill="#4a47c9" style="font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">Dev review</text>
+<path d="M262.5 102 V165 Q262.5 185 282.5 185 H459" fill="none" stroke="#6a67f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ahp);marker-start:url(#fl-ahp);stroke-dasharray:2 7"></path>
+<text x="276.5" y="155" fill="#4a47c9" style="font:400 13px 'IBM Plex Sans',sans-serif">kept in sync</text>
+<path d="M415 60 H576 Q594 60 594 78 V139" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ah);"></path>
+<path d="M725 185 H769" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ah);"></path>
+<path d="M919 227 V237 Q919 247 929 247 H1245 Q1255 247 1255 257 V264" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ah);"></path>
+<path d="M1397 310 H1546.5 Q1564.5 310 1564.5 328 V389" fill="none" stroke="#202022" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ah);"></path>
+<path d="M1255 352 V389" fill="none" stroke="#6a67f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ahp);stroke-dasharray:2 7"></path>
+<path d="M1397 435 H1441" fill="none" stroke="#6a67f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="marker-end:url(#fl-ahp);stroke-dasharray:2 7"></path>
+<g><rect x="190" y="18" width="225" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="216" y="54" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Ideate in Figma</text><text x="216" y="78" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Flows and first screens</text></g><g><rect x="463" y="143" width="262" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="489" y="179" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Teach Claude the system</text><text x="489" y="203" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Skills + design system added</text></g><g><rect x="773" y="143" width="292" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="799" y="179" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Design in Artifacts</text><text x="799" y="203" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Options built live, side by side</text></g><g><rect x="1113" y="268" width="284" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="1139" y="304" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Best option to Claude Code</text><text x="1139" y="328" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Built and refined in the repo</text></g><g><rect x="1445" y="393" width="239" height="84" rx="18" fill="#fff" stroke="#202022" stroke-width="1.5" style=""></rect><text x="1471" y="429" fill="#202022" style="font:600 16px 'IBM Plex Sans',sans-serif">Merged for dev review</text><text x="1471" y="453" fill="#55555c" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Feature branch on GitHub</text></g><g><rect x="1113" y="393" width="284" height="84" rx="18" fill="#fff" stroke="#6a67f7" stroke-width="1.5" style="stroke-dasharray:6 5"></rect><text x="1139" y="429" fill="#4a47c9" style="font:600 16px 'IBM Plex Sans',sans-serif">A design branch</text><text x="1139" y="453" fill="#4a47c9" style="font:400 13.5px 'IBM Plex Sans',sans-serif">Agreed with devs, never set up</text></g>
+</svg></div><div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:#55555c">Workflow: Figma and Claude Design → Claude Code → GitHub developer review</div></div></sc-if>
+</section>
+</sc-for>
+
+<sc-if value="{{ s.hasExp }}" hint-placeholder-val="{{ false }}"><section data-screen-label="Experience" style="padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px) 0;display:flex;flex-direction:column;gap:32px"><h2 style="margin:0;font-weight:500;font-size:clamp(28px,3.8vw,48px);line-height:1.12;letter-spacing:-.01em;max-width:14em">The experience I designed</h2><sc-for list="{{ s.exp }}" as="x" hint-placeholder-count="1"><p style="margin:0;font-size:18px;line-height:1.65;max-width:36em">{{ x }}</p></sc-for></section></sc-if>
+
+<sc-if value="{{ s.hasGallery }}" hint-placeholder-val="{{ false }}">
+<section data-screen-label="Gallery" style="padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px"><div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#6a67f7">From the work</div><div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;color:#55555c">{{ s.slideNo }}</div></div>
+  <div style="position:relative;max-width:1200px;background:#f4f4f6;border-radius:20px;overflow:hidden">
+    <img ref="{{ s.slideRef }}" alt="" style="display:block;width:100%;height:auto;transition:opacity .25s">
+    <button type="button" onClick="{{ s.prev }}" aria-label="Previous" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#202022;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(32,32,34,.25)" style-hover="background:#6a67f7;color:#fff">‹</button>
+    <button type="button" onClick="{{ s.next }}" aria-label="Next" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#202022;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(32,32,34,.25)" style-hover="background:#6a67f7;color:#fff">›</button>
+  </div>
+  <p style="margin:0;font-size:16px;line-height:1.6;max-width:44em;color:#3d3d44;min-height:3.2em">{{ s.caption }}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ s.dots }}" as="d" hint-placeholder-count="0"><button type="button" onClick="{{ d.go }}" aria-label="Slide" style="width:{{ d.w }};height:8px;border-radius:999px;border:0;padding:0;background:{{ d.bg }};cursor:pointer;transition:width .25s,background .25s"></button></sc-for></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.hasClar }}" hint-placeholder-val="{{ false }}"><section data-screen-label="Clarified" style="padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px"><h2 style="margin:0;font-weight:500;font-size:clamp(28px,3.8vw,48px);line-height:1.12;letter-spacing:-.01em;max-width:14em">What the work clarified</h2><p style="margin:0;font-size:18px;line-height:1.65;max-width:36em">The ideation phase helped move the team toward a more focused product direction:</p><ul style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.6;max-width:36em"><sc-for list="{{ s.clarItems }}" as="ci" hint-placeholder-count="1"><li>{{ ci }}</li></sc-for></ul><p style="margin:0;font-size:16px;line-height:1.6;max-width:36em;color:#55555c">{{ s.clarNote }}</p></section></sc-if>
+
+<section data-screen-label="Reflection" style="background:#ebffb0;padding:clamp(64px,8vw,120px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px">
+  <sc-if value="{{ s.hasReflect }}" hint-placeholder-val="{{ true }}"><div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#55555c">{{ s.reflectTitle }}</div></sc-if>
+  <sc-if value="{{ s.hasReflect }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ s.reflectParas }}" as="rp" hint-placeholder-count="1"><p style="margin:0;font-size:19px;line-height:1.65;max-width:36em">{{ rp }}</p></sc-for></sc-if>
+    <p style="margin:0;font-family:'Lora',serif;font-style:italic;font-size:clamp(24px,3vw,40px);line-height:1.4;max-width:20em;color:#2a5a66">“{{ s.quote }}”</p>
+</section>
+
+
+
+
+</sc-if>
+
+<sc-if value="{{ gateOpen }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;inset:0;z-index:80;background:rgba(31,29,43,.45);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box"><div class="bbT" style="container-type:inline-size;width:min(520px,94vw);aspect-ratio:1;box-sizing:border-box;background:#fff;border:clamp(8px,1vw,12px) solid #fcb8d8;border-radius:54% 46% 50% 50%/46% 54% 46% 54%;box-shadow:0 24px 54px rgba(31,29,43,.35)"><div style="width:100%;height:100%;box-sizing:border-box;padding:15cqw 13cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;text-align:center"><div style="font-family:'DM Serif Display',serif;font-size:9cqw;line-height:1.04;letter-spacing:-.02em">Ask for the word</div><p style="margin:0;font-size:3.8cqw;line-height:1.45">Case studies are behind a small door, because some are internal. Enter the word to read this one.</p><form onSubmit="{{ submitGate }}" style="display:flex;flex-direction:column;align-items:center;gap:2.4cqw;width:100%"><input type="password" autofocus placeholder="The word" onInput="{{ setGatePw }}" style="font:inherit;font-size:16px;text-align:left;background:#fff;border:1px solid #b9c4c8;border-radius:10px;padding:12px 14px;outline:none;color:#1f1d2b;box-sizing:border-box;width:60%"></input><button type="submit" style="font-family:'IBM Plex Sans',sans-serif;font-size:max(13px,3cqw);font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border:0;border-radius:999px;padding:1.8cqw 5cqw;cursor:pointer" style-hover="background:#6a67f7">Come in</button></form><div style="font-size:max(13px,2.9cqw);color:#a1432f;min-height:1.2em">{{ gateErr }}</div><button type="button" onClick="{{ closeGate }}" style="font-family:'IBM Plex Sans',sans-serif;font-size:max(12px,2.8cqw);background:none;border:0;border-bottom:1px solid #1f1d2b;color:#1f1d2b;cursor:pointer;padding:0 0 2px">Not now</button></div></div></div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentWillUnmount() { this._cv && this._cv.remove(); }
+  state = { gate: null, pw: '', err: '', ok: (() => { if (window.__gate || /[?&]gate/.test(location.search)) return false; try { return localStorage.getItem('work-ok') === '1'; } catch (e) { return false; } })(), slide: 0, leadOff: false, nav: false, shown: [], data: null, view: 'pick', sel: [], pid: null, query: '', draft: '', over: false };
+  componentDidMount() {
+    this.setState({ nav: !document.querySelector('[data-site-nav]') });
+    Promise.all([import('./portfolio-data-a.js?v=' + Date.now()), import('./portfolio-data-b.js?v=' + Date.now())]).then(([a, b]) => this.setState({ data: { F: a.F, CARDS: a.CARDS, GROUPS: a.GROUPS, P: [...a.PROJECTS_A, ...b.PROJECTS_B] } }));
+  }
+  go(patch) { if (patch && patch.view === 'story' && !this.state.ok) { this.setState({ gate: patch, pw: '', err: '' }); return; } this.setState({ leadOff: false, slide: 0, ...patch }); try { window.scrollTo(0, 0); } catch (e) {} }
+  pick(id, el) {
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { this.setState({ sel: [...this.state.sel, id], shown: [...(this.state.shown || []), id] }); return; }
+    const pa = this.burst(el);
+    setTimeout(() => this.setState({ sel: [...this.state.sel, id] }), 240);
+    setTimeout(() => { try { pa.cancel(); } catch (e) {} this.setState({ shown: [...(this.state.shown || []), id] }); }, 640);
+  }
+  burst(el) {
+    const par = el.offsetParent || el.parentElement, cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2, R = el.offsetWidth / 2, cols = ['#ffffff', '#fcb8d8', '#dcf76e', '#b8eefc', '#6a67f7'];
+    for (let i = 0; i < 14; i++) {
+      const an = Math.random() * 6.283, d = R * (.8 + Math.random() * .7), z = 5 + Math.random() * 10, p = document.createElement('i');
+      p.style.cssText = 'position:absolute;z-index:6;pointer-events:none;border-radius:50%;left:' + (cx - z / 2) + 'px;top:' + (cy - z / 2) + 'px;width:' + z + 'px;height:' + z + 'px;background:' + cols[i % 5];
+      par.appendChild(p);
+      p.animate([{ transform: 'translate(' + Math.cos(an) * R * .7 + 'px,' + Math.sin(an) * R * .7 + 'px) scale(1)', opacity: 1 }, { transform: 'translate(' + Math.cos(an) * d * 1.3 + 'px,' + Math.sin(an) * d * 1.3 + 'px) scale(.2)', opacity: 0 }], { duration: 420 + Math.random() * 300, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => p.remove();
+    }
+    return el.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.12)', opacity: 1, offset: .4 }, { transform: 'scale(1.25)', opacity: 0 }], { duration: 220, fill: 'forwards' });
+  }
+  smoke(rc) {
+    if (!this._cv) { const cv = document.createElement('canvas'); cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:60;pointer-events:none'; document.body.appendChild(cv); this._cv = cv; }
+    const cv = this._cv, dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    const now = performance.now(), n = Math.min(900, Math.round(rc.width * rc.height / 28));
+    this._ps = this._ps || [];
+    for (let i = 0; i < n; i++) this._ps.push({ x: rc.left + Math.random() * rc.width, y: rc.top + Math.random() * rc.height, t0: now + Math.random() * 380, life: 1500 + Math.random() * 400, ph: Math.random() * 6.283, k: Math.random() < .25 ? '#6a67f7' : '#2f2f35', big: Math.random() < .12 ? 1.8 : 1.1, ex: (Math.random() - .5) * 40 });
+    if (!this._run) { this._run = true; const ctx = cv.getContext('2d'); const loop = t => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+      const box = document.querySelector('[data-picks]'), last = box && box.lastElementChild, tr = (last || box || document.body).getBoundingClientRect(), tx = last ? tr.left + tr.width / 2 : tr.left + 40, ty = tr.top + tr.height / 2;
+      this._ps = this._ps.filter(p => t - p.t0 < p.life);
+      for (const p of this._ps) {
+        const u = (t - p.t0) / p.life; if (u < 0) continue;
+        const T = t / 1000, rise = Math.min(1, u / .45), land = Math.max(0, (u - .42) / .58), e = land * land * (3 - 2 * land);
+        const sx = p.x + Math.sin(p.y * .03 + T * 2 + p.ph) * 38 * rise + p.ex * rise, sy = p.y - 110 * rise * rise + Math.cos(p.x * .025 + T * 1.6 + p.ph) * 22 * rise;
+        const x = sx + (tx + p.ex * .2 - sx) * e, y = sy + (ty - sy) * e;
+        ctx.globalAlpha = Math.min(1, u * 6) * (u > .88 ? (1 - u) / .12 : 1); ctx.fillStyle = p.k; ctx.fillRect(x, y, p.big, p.big);
+      }
+      ctx.globalAlpha = 1;
+      if (this._ps.length) requestAnimationFrame(loop); else { this._run = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    }; requestAnimationFrame(loop); }
+  }
+  add(id) { const s = this.state.sel; if (!s.includes(id)) this.setState({ sel: [...s, id] }); }
+  rank(sel, q) {
+    const P = this.state.data.P;
+    const words = (q || '').toLowerCase().split(/[^a-z0-9$]+/).filter(w => w.length > 3);
+    return P.map(p => {
+      let sc = sel.filter(i => p.tags.includes(i)).length * 10;
+      sc += p.blocks.reduce((n, b) => n + b.tags.filter(t => sel.includes(t)).length, 0);
+      if (words.length) { const hay = (p.title + ' ' + p.tagline + ' ' + p.kicker + ' ' + p.ctx + ' ' + p.blocks.map(b => b.h + ' ' + b.t).join(' ') + ' ' + p.tags.map(t => this.state.data.CARDS.find(c => c.id === t).label).join(' ')).toLowerCase(); sc += words.reduce((n, w) => n + hay.split(w).length - 1, 0); }
+      return { p, sc };
+    }).sort((a, b) => b.sc - a.sc);
+  }
+  dissolve(card, url, done, cx, cy) {
+    const th = card && card.firstElementChild;
+    if (!th || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { done(); return; }
+    const r = th.getBoundingClientRect(), W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    const cv = document.createElement('canvas'); cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:9999;pointer-events:none';
+    document.body.appendChild(cv); const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    let ran = false;
+    const run = px => {
+      if (ran) return; ran = true;
+      const w = Math.round(r.width), hh = Math.round(r.height), st = Math.max(3, Math.round(Math.sqrt(w * hh / 3200))), P = [], ox = Math.min(r.right, Math.max(r.left, cx == null ? r.left + w / 2 : cx)), oy = Math.min(r.bottom, Math.max(r.top, cy == null ? r.top + hh / 2 : cy)), MD = Math.hypot(Math.max(ox - r.left, r.right - ox), Math.max(oy - r.top, r.bottom - oy)) || 1;
+      for (let y = 0; y < hh; y += st) for (let x = 0; x < w; x += st) {
+        let c = '#9a98f0'; if (px) { const i = (y * w + x) * 4; if (px[i + 3] < 40) continue; c = 'rgb(' + px[i] + ',' + px[i + 1] + ',' + px[i + 2] + ')'; }
+        { const px0 = r.left + x, py0 = r.top + y, dx = px0 - ox, dy = py0 - oy, dd = Math.hypot(dx, dy), an = Math.atan2(dy, dx) + (Math.random() - .5) * .9, sp = 50 + Math.random() * 150; P.push({ x: px0, y: py0, c, d: (dd / MD) * .28 + Math.random() * .05, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, ph: Math.random() * 6.283, s: st * (.22 + Math.random() * .14) }); }
+      }
+      th.style.visibility = 'hidden';
+      const t0 = performance.now(); let fired = false;
+      const f = now => {
+        const T = (now - t0) / 1000; ctx.clearRect(0, 0, W, H);
+        for (const p of P) {
+          const u = Math.min(1, Math.max(0, (T - p.d) / .42)); if (u >= 1) continue;
+          const e = u * u * (3 - 2 * u); ctx.globalAlpha = 1 - Math.pow(u, 1.6); ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x + p.vx * e * 1.2 + Math.sin(p.ph + T * 6) * 5 * u, p.y + p.vy * e * 1.2, p.s, 0, 6.2832); ctx.fill();
+        }
+        if (!fired && T > .3) { fired = true; th.style.visibility = ''; done(); }
+        if (T < .85) requestAnimationFrame(f); else { if (!fired) { th.style.visibility = ''; done(); } cv.remove(); }
+      };
+      requestAnimationFrame(f);
+    };
+    if (!url) { run(null); return; }
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => { try { const c = document.createElement('canvas'), w = Math.round(r.width), hh = Math.round(r.height); c.width = w; c.height = hh; const g = c.getContext('2d'); const s = Math.max(w / im.width, hh / im.height); g.drawImage(im, (w - im.width * s) / 2, (hh - im.height * s) / 2, im.width * s, im.height * s); run(g.getImageData(0, 0, w, hh).data); } catch (e) { run(null); } };
+    im.onerror = () => run(null); im.src = url;
+    setTimeout(() => run(null), 1200);
+  }
+  renderVals() {
+    const st = this.state, d = st.data;
+    if (!d) return { showNav: st.nav, isAll: false, allProjects: [], isPick: false, isNope: false, isStory: false, s: { chaptersFirst: [], chaptersRest: [], hasFlow: false, noFlow: true, slideRef: null, dots: [], coverUrl: '', hasCover: false, noCover: false, chapters: [], gallery: [], nums: [], steps: [], meta: [], why: [], hasWhy: false, hasGallery: false, hasReflect: false, noReflect: false }, more: [], chosen: [], groups: [], query: '', draft: '' };
+    const FUN = [['f-pigeons','Pigeons'],['f-bio','Reading biographies'],['f-photo','DSLR photography'],['f-diy','Heavy DIY'],['f-bike','Cycling in the cold'],['f-write','Writing & oversharing']].map(([id, l]) => ({ id, group: 'fun', label: l, desc: 'For fun, not for work.' }));
+    d.GROUPS = d.GROUPS.some(g => g.id === 'fun') ? d.GROUPS : [...d.GROUPS, { id: 'fun', label: 'For fun', bg: '#fff' }]; if (!d.CARDS.some(c => c.group === 'fun')) d.CARDS = [...d.CARDS, ...FUN];
+    const F = d.F, label = {}; d.CARDS.forEach(c => { label[c.id] = c.label; });
+    const sel = st.sel, n = sel.length;
+    const img = u => /^https?:/.test(u) ? u : F + u;
+    const groups = d.GROUPS.map(g => ({ ...g, cards: d.CARDS.filter(c => c.group === g.id).slice(0, 3).map(c => { const on = sel.includes(c.id); return { ...c, dp: 'flex', vis: on ? 'hidden' : 'visible', bd: '#cfd9dc', toggle: e => { if (!on) this.pick(c.id, e.currentTarget); } }; }) }));
+    const chosen = sel.map(id => ({ label: label[id], op: (st.shown || []).includes(id) ? 1 : 0, remove: () => this.setState({ sel: this.state.sel.filter(x => x !== id), shown: (this.state.shown || []).filter(x => x !== id) }) }));
+    const show = () => {
+      if (!n) return;
+      if (sel.every(i => i.startsWith('f-'))) { this.go({ view: 'all' }); return; }
+      const r = this.rank(sel, '');
+      if (!r[0] || r[0].sc === 0) this.go({ view: 'nope' }); else this.go({ view: 'story', pid: r[0].p.id, query: '' });
+    };
+    let s = {}, more = [];
+    if (st.view === 'story') {
+      const p = d.P.find(x => x.id === st.pid), qsel = st.query ? [] : sel;
+      const matched = qsel.filter(i => p.tags.includes(i));
+      const scored = p.blocks.map((b, i) => ({ b, i }));
+      const usedImgs = scored.map(x => x.b.img).filter(Boolean);
+      const bgs = ['#fff', '#d4f1f7', '#fff', '#ebffb0', '#fff', '#e6e5ff'];
+      const chapters = scored.map(({ b }, i) => { const m = b.tags.filter(t => qsel.includes(t)).map(t => label[t]); return { num: String(i + 1).padStart(2, '0'), h: b.h, t: b.t, paras: b.t.split('\n\n'), hasDiagram: !!b.diagram, bg: i === 0 ? '#e6e5ff' : bgs[i % 6], hasImg: !!b.img, hasSlot: !!b.slot, slotId: b.slot ? "slot-" + p.id + "-" + b.slot : "", imgUrl: b.img ? img(b.img) : '', match: m, hasMatch: m.length > 0, textOrder: i % 2 ? 2 : 1, imgOrder: i % 2 ? 1 : 2 }; });
+      const usedW = []; const why = matched.map(id => { const bb = p.blocks.filter(b => b.tags.includes(id)).sort((a, b) => b.tags.filter(t => qsel.includes(t)).length - a.tags.filter(t => qsel.includes(t)).length).find(b => !usedW.includes(b.h)); if (bb) usedW.push(bb.h); return { card: label[id], block: bb ? bb.h : p.title }; });
+      const LOCAL = { lineflow: [
+        ['Total Demand: open demand and covered demand by month for corn, filtered to Indonesia, with the headline volumes above.', '11.49.51'],
+        ['Market Coverage for South East Asia: coverage, week-on-week change and traded volume against forecast, with the AI assistant open beside it.', '11.50.03'],
+        ['Hovering a cell explains the number: week-on-week variation against the previous week.', '11.52.03'],
+        ['The assistant asks which period I mean (fiscal year, month, quarter or a custom range) before it builds a query plan.', '11.53.34'],
+        ['The coverage table by country and shipping quarter, with colour showing where cover is strong or thin.', '11.55.04'],
+        ['Filtering by any property: focus, country, forecast share, coverage, open demand, missed business and more.', '11.55.14'],
+        ['The same table switched to percentages, month by month through April 2027.', '11.57.06']
+      ] };
+      const slides = p.id === 'lineflow' ? LOCAL.lineflow.map(([c, t]) => ({ c, u: 'uploads/' + encodeURI('Screenshot 2026-11-09 at ' + t + '.png') })) : [...p.gallery].filter(Boolean).filter(u => !usedImgs.includes(u)).map(u => ({ c: '', u: img(u) }));
+      const si = Math.min(Math.max(st.slide || 0, 0), Math.max(slides.length - 1, 0)), cur = slides[si] || { c: '', u: '' }, n2 = slides.length;
+      const gallery = slides;
+      const names = matched.map(id => label[id].toLowerCase()), list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0] || '';
+      const lead = st.query ? 'You asked for “' + st.query + '”. This is the project where it mattered most.' : list ? 'You wanted to see ' + list + '. This is the project where that mattered most.' : '';
+      s = { ...p, reflectTitle: p.reflectTitle || 'Reflection', slideRef: el => { if (el && cur.u && el.getAttribute('src') !== cur.u) el.setAttribute('src', cur.u); }, caption: cur.c, slideNo: String(si + 1).padStart(2, '0') + ' / ' + String(n2).padStart(2, '0'), prev: () => this.setState({ slide: (si - 1 + n2) % n2 }), next: () => this.setState({ slide: (si + 1) % n2 }), dots: slides.map((x, i) => ({ w: i === si ? '28px' : '8px', bg: i === si ? '#6a67f7' : '#cfd9dc', go: () => this.setState({ slide: i }) })), coverRef: el => { if (el && p.cover) el.src = img(p.cover); }, lead, hasLead: !!lead, hasFlow: p.id === 'lineflow', noFlow: p.id !== 'lineflow', hasDemo: p.id === 'lineflow', demoUrl: 'Open Demand by Country.dc.html', hasCover: !!p.cover && p.id !== 'lineflow', noCover: !p.cover, coverUrl: p.cover ? img(p.cover) : '', meta: p.meta.map(([k, v]) => ({ k, v })), why, hasWhy: why.length > 0, nums: p.nums.map(([n2, t]) => ({ n: n2, t })), steps: p.steps.map(([h, t], i) => ({ n: i + 1, h, t, arrow: i < p.steps.length - 1 ? '→' : '' })), chapters, chaptersFirst: p.role ? [] : chapters.slice(0, 1), chaptersRest: p.role ? chapters : chapters.slice(1), ctxParas: (p.ctx || '').split('\n\n'), hasRole: !!p.role, role: p.role || [], hasExp: !!p.exp, exp: p.exp || [], hasClar: !!p.clar, clarItems: p.clar ? p.clar.items : [], clarNote: p.clar ? p.clar.note : '', reflectParas: (p.reflect || '').split('\n\n'), gallery, hasGallery: gallery.length > 0, hasReflect: !!p.reflect, noReflect: !p.reflect, reflect: p.reflect || '' };
+      more = [].map(({ p: r }) => { const m = qsel.filter(i => r.tags.includes(i)).map(i => label[i].toLowerCase()); return { title: r.title, tagline: r.tagline, bg: r.bg, hasCover: !!r.cover, noCover: !r.cover, coverUrl: r.cover ? img(r.cover) : '', why: m.length ? 'Also fits: ' + m.slice(0, 2).join(', ') : r.kicker, open: () => this.go({ pid: r.id }) }; });
+    }
+    return {
+      demoRef: el => { this._demo = el; }, demoFs: () => { const e = this._demo; if (e && e.requestFullscreen) e.requestFullscreen(); },
+      isAll: st.view === 'all', allProjects: d.P.map((p, i) => ({ sz: [250,190,310,170,230,290,200,270,180,240][i % 10] + "px", dur: (8 + i % 4 * 2) + "s", dly: (-i * 1.7) + "s", bc: ["#ffffff","#fcb8d8","#dcf76e","#b8eefc"][i % 4], title: p.title, tagline: p.tagline, kicker: p.kicker, bg: p.bg, hasCover: !!p.cover, noCover: !p.cover, slotId: "cover-" + p.id, ref: el => { if (el && p.cover) el.src = img(p.cover); }, open: e => { e.preventDefault(); const go = () => this.go({ view: 'story', pid: p.id, query: '', sel: [], shown: [] }); this.dissolve(e.currentTarget, p.cover ? img(p.cover) : '', go, e.clientX, e.clientY); } })), openAll: () => this.go({ view: 'all' }), showLead: st.view === 'story' && !!s.lead && !st.leadOff, dismissLead: () => this.setState({ leadOff: true }), showNav: st.nav, isPick: st.view === 'pick', isNope: st.view === 'nope', isStory: st.view === 'story',
+      groups, chosen, s, more, hasMore: more.length > 0, query: st.query, hasQuery: !!st.query, draft: st.draft,
+      zoneBd: n ? '#6a67f7' : '#b9c4c8',
+      zoneHint: n ? n + (n === 1 ? ' thing' : ' things') + ' chosen. ' + (n < 2 ? 'Two or three works best, but add as many as you like.' : 'Add more, or show me the projects.') : 'Tap what you’d like to see. Two or three works best.',
+      hasPicks: n > 0,
+      show,
+      browseLocked: !st.ok, browseOpen: !!st.ok, submitBrowse: e => { e.preventDefault(); const pass = String(this.props.password ?? 'FlipFlop').toLowerCase(); if (this.state.pw.trim().toLowerCase() === pass) { try { localStorage.setItem('work-ok', '1'); } catch (er) {} this.setState({ ok: true, err: '' }); } else this.setState({ err: 'That is not the word. Ask me for it and try again.' }); },
+      gateOpen: !!st.gate, gateErr: st.err, setGatePw: e => this.setState({ pw: e.target.value }), closeGate: () => this.setState({ gate: null }),
+      submitGate: e => { e.preventDefault(); const pass = String(this.props.password ?? 'FlipFlop').toLowerCase(); if (this.state.pw.trim().toLowerCase() === pass) { try { localStorage.setItem('work-ok', '1'); } catch (er) {} const g = this.state.gate; this.setState({ ok: true, gate: null, err: '' }, () => this.go(g)); } else this.setState({ err: 'That is not the word. Ask me for it and try again.' }); },
+      backToPick: () => this.go({ view: 'pick', query: '' }),
+      setDraft: e => this.setState({ draft: e.target.value }),
+      describe: e => {
+        e.preventDefault(); const q = this.state.draft.trim(); if (!q) return;
+        const r = this.rank([], q).filter(x => x.p.id !== this.state.pid);
+        if (!r[0] || r[0].sc === 0) this.go({ view: 'nope', draft: '' }); else this.go({ view: 'story', pid: r[0].p.id, query: q, draft: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

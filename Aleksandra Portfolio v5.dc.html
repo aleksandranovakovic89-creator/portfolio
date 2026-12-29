@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&amp;family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;family=Lora:ital,wght@1,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;family=Instrument+Serif&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Figtree:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400&amp;family=Shippori+Mincho:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;family=Zen+Old+Mincho:wght@400;500;600&amp;family=Zen+Maru+Gothic:wght@300;400;500&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<script src="./image-slot.js"></script>
+<style>section[data-screen-label],footer[data-screen-label]{background:transparent!important}.pop,.pop *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs><linearGradient id='n' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='%239a9aa3'/><stop offset='.6' stop-color='%23f3f3f6'/><stop offset='1' stop-color='%238b8b95'/></linearGradient><radialGradient id='h' cx='.35' cy='.3' r='.8'><stop offset='0' stop-color='%23ffe3f0'/><stop offset='.45' stop-color='%23fcb8d8'/><stop offset='1' stop-color='%23d9609a'/></radialGradient></defs><path d='M18.5 13.5 L2 30.5' stroke='%231f1d2b' stroke-width='4' stroke-linecap='round' opacity='.25'/><path d='M18 13 L2 30' stroke='url(%23n)' stroke-width='2.4' stroke-linecap='round'/><path d='M18 13 L2 30' stroke='%2355555c' stroke-width='.6' stroke-linecap='round' opacity='.6'/><circle cx='23.5' cy='8.5' r='7.2' fill='url(%23h)' stroke='%231f1d2b' stroke-width='1.4'/><ellipse cx='21' cy='5.8' rx='2.4' ry='1.6' fill='%23fff' opacity='.85' transform='rotate(-40 21 5.8)'/></svg>") 2 30, auto!important}@keyframes bbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.bb,.bbT{animation:bbFloat 9s ease-in-out infinite}.pop{cursor:pointer}.pop a{cursor:pointer!important}.pop:focus-visible{outline:3px solid #1f1d2b;outline-offset:4px}@media (prefers-reduced-motion:reduce){.bb,.bbT{animation:none!important}}@container (max-width:759px){.fld{height:auto!important;margin-top:0!important;display:flex;flex-direction:column;gap:20px;padding:24px 0}.bb{position:static!important;width:min(86%,340px)!important;height:auto!important;aspect-ratio:1;margin-left:var(--ml)!important;transform:none!important}}@keyframes bubRise{from{transform:translateY(0)}to{transform:translateY(-235cqw)}}@keyframes bubSway{0%,100%{transform:translateX(-2cqw)}50%{transform:translateX(2cqw)}}@media (prefers-reduced-motion:reduce){.bub{animation:none!important;bottom:auto!important;top:var(--st)!important}.bub *{animation:none!important}}a{color:#5a3fd0}a:hover{color:#3d2aa8}@keyframes blobM{0%,100%{border-radius:58% 42% 55% 45%/48% 56% 44% 52%}50%{border-radius:42% 58% 45% 55%/56% 42% 58% 44%}}@keyframes waveX{to{transform:translateX(-50%)}}@keyframes floatA{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 2deg))}}@keyframes floatB{0%,100%{transform:translate(0,0) rotate(var(--r,0deg))}50%{transform:translate(10px,-10px) rotate(calc(var(--r,0deg) - 3deg))}}@keyframes drift{0%{transform:translateX(-30px) rotate(-4deg)}50%{transform:translateX(22px) rotate(3deg) translateY(-12px)}100%{transform:translateX(-30px) rotate(-4deg)}}@media (prefers-reduced-motion:reduce){.cl *{animation:none!important}}.pgbtn:hover img{animation:pgHop .5s ease-in-out infinite!important}@keyframes pgFly{0%{transform:translate(0,0) rotate(0);opacity:1}25%{transform:translate(10px,-14px) rotate(-12deg);opacity:1}100%{transform:translate(220px,-90px) rotate(-18deg);opacity:0}}@keyframes pgHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) rotate(-8deg)}}@keyframes pgBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(2deg)}}@keyframes pgFlap{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(34deg)}}@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body{margin:0;background:#fff}a{color:#202022;text-decoration:none}a:hover{color:#6a67f7}a:focus-visible,button:focus-visible{outline:2px solid #6a67f7;outline-offset:3px}::selection{background:#dcdbff}</style>
+</helmet>
+<div style="min-height:100vh;background:#cdbff0;color:#1f1d2b;font-family:{{ fb }};font-size:18px;-webkit-font-smoothing:antialiased">
+<header data-site-nav="1" style="position:fixed;top:16px;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 clamp(16px,2.5vw,40px);pointer-events:none">
+    
+    <nav style="pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(60,40,120,.18);font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase">
+      <a href="Aleksandra Portfolio v5.dc.html" style="background:#1f1d2b;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none">About</a>
+      <a href="Reading.dc.html" style="padding:11px 18px;color:#1f1d2b;border-radius:999px;text-decoration:none" style-hover="background:#e9fbff">Read</a>
+      <a href="Travel.dc.html" style="padding:11px 18px;color:#1f1d2b;border-radius:999px;text-decoration:none" style-hover="background:#e9fbff">Travel</a>
+      <a href="Work.dc.html" style="padding:11px 18px;color:#1f1d2b;border-radius:999px;text-decoration:none" style-hover="background:#e9fbff">Work</a>
+    </nav>
+    
+  </header>
+
+  <section data-screen-label="Home" style="position:relative;z-index:0;overflow:hidden;background:#cdbff0;color:#1f1d2b;container-type:inline-size;padding-bottom:clamp(48px,6vw,96px)">
+  <div class="ht" style="position:relative;z-index:2;max-width:min(100%,720px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px);padding:clamp(120px,12vw,180px) clamp(20px,5.4vw,140px) clamp(24px,3vw,40px)">
+      
+      <div class="bbT" style="width:min(720px,100%);aspect-ratio:1;box-sizing:border-box;background:#fff;border:clamp(8px,1vw,12px) solid #fcb8d8;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 24px 54px rgba(60,40,120,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:13%;font-family:'IBM Plex Sans',sans-serif;font-size:clamp(17px,1.5vw,22px);line-height:1.5;animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) 280ms both"><div style="font-family:{{ fm }};font-size:14px;letter-spacing:.16em;text-transform:uppercase;">Meet Aleksandra</div><h1 style="font-family:{{ fh }};margin:0;font-weight:400;color:#1f1d2b;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.02em;">Talking hands</h1>
+        <p style="margin:0">What do your hands say about you? I don’t mean tarot or palm reading. I mean their texture, shape, movement.</p>
+        <p style="margin:0">Mine are rough. They tell you I do heavy DIY, that I don’t mind getting my hands dirty—just as my <i>deda</i> taught me. I’ve found that the cleaner my hands are, the messier my thinking gets.</p>
+        <p style="margin:0">That’s how I approach design, too: I get close to the problem, stay curious, and work through the mess with others until we find a way forward.</p>
+      </div>
+      <a href="#facts" style="font-family:'IBM Plex Sans',sans-serif;font-weight:500;align-self:flex-start;color:#1f1d2b;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #1f1d2b;padding-bottom:4px;text-decoration:none" style-hover="color:#4b2fc4;border-color:#4b2fc4">About me ↓</a>
+    </div>
+  <div class="fld" role="group" aria-label="Photos of Aleksandra's travels and facts about her, in bubbles you can pop" style="position:relative;height:2400px">
+    <div class="bb pop" tabindex="0" data-k="p" data-w="29" data-first="1" style="--ml:4%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:42% 58% 48% 52%/52% 42% 58% 48%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:8.2s;animation-delay:-0.6s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #ffffff"><img src="uploads/IMG_8735.JPG" alt="" style="width:100%;height:100%;object-fit:cover;object-position:55% 55%;display:block"></div>
+    <div class="bb pop" tabindex="0" data-k="e" data-w="23" style="--ml:4%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:8.0s;animation-delay:-1.7s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #ffffff"><img src="uploads/IMG_8799.JPG" alt="" style="width:100%;height:100%;object-fit:cover;object-position:40% 32%;display:block"></div>
+    <div class="bb pop" tabindex="0" data-k="e" data-w="19" style="--ml:38%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:12.0s;animation-delay:-1.2s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #fcb8d8"><img src="uploads/DSC_2594%20copy.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block"></div>
+    <div class="bb pop" tabindex="0" data-k="e" data-w="9" style="--ml:12%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:52% 48% 60% 40%/44% 58% 42% 56%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:12.0s;animation-delay:-8.7s;overflow:hidden;background:#dcf76e;border:clamp(6px,.9vw,10px) solid #dcf76e"></div>
+    <div id="facts" class="bb pop" tabindex="0" data-k="t" data-len="95" style="--ml:48%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:42% 58% 48% 52%/52% 42% 58% 48%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:10.1s;animation-delay:-1.0s;background:#dcf76e;border:clamp(6px,.7vw,10px) solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:11%"><div><span style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5">I mostly read biographies. Every life is unique. There’s so much we can learn from one another.</span></div></div>
+    <div class="bb pop" tabindex="0" data-k="p" data-w="27" style="--ml:22%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:60% 40% 50% 50%/46% 54% 46% 54%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:8.6s;animation-delay:-3.7s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #ffffff"><img src="uploads/DSC_3628.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block"></div>
+    <div class="bb pop" tabindex="0" data-k="t" data-len="57" style="--ml:40%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:10.3s;animation-delay:-6.1s;background:#b8eefc;border:clamp(6px,.7vw,10px) solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:11%"><div><span style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5">I wrote a book I don't have the courage to publish (yet).</span></div></div>
+    <div class="bb pop" tabindex="0" data-k="p" data-w="18" style="--ml:8%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:10.4s;animation-delay:-2.8s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #dcf76e"><img src="uploads/IMG_9195.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block"></div>
+    <div class="bb pop" tabindex="0" data-k="t" data-len="179" style="--ml:30%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:52% 48% 60% 40%/44% 58% 42% 56%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:10.4s;animation-delay:-6.9s;background:#ffffff;border:clamp(6px,.7vw,10px) solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:11%"><div><span style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5">I don’t believe oversharing is really a thing. To me, it’s emotional intelligence. Being authentic and allowing yourself to be vulnerable. Standing behind what you say is courage.</span></div></div>
+    <div class="bb pop" tabindex="0" data-k="t" data-len="173" style="--ml:38%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:60% 40% 50% 50%/46% 54% 46% 54%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:10.3s;animation-delay:-5.4s;background:#fcb8d8;border:clamp(6px,.7vw,10px) solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:11%"><div><span style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5">What I keep coming back to are pigeons. They were domestic animals for centuries, then we stopped needing them. They’re clever too, and can <a href="https://en.wikipedia.org/wiki/Mirror_test" style="color:#1f1d2b;text-decoration:underline;text-underline-offset:4px;">recognise themselves in a mirror</a>.</span></div></div>
+    <div class="bb pop" tabindex="0" data-k="p" data-w="30" style="--ml:12%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:11.8s;animation-delay:-1.6s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #dcf76e"><img src="uploads/IMG_7338.JPG" alt="" style="width:100%;height:100%;object-fit:cover;object-position:58% 45%;display:block"></div>
+    <div class="bb pop" tabindex="0" data-k="t" data-len="243" style="--ml:48%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:9.5s;animation-delay:-3.4s;background:#dcf76e;border:clamp(6px,.7vw,10px) solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:11%"><div><span style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5">I started with lighting design and interiors, moved to hardware and product design, marketing and graphic design. Then finally transitioned to software and UX, SaaS, B2B, product management, project delivery and strategy. I wonder what's next.</span></div></div>
+    <div class="bb pop" tabindex="0" data-k="p" data-w="17" style="--ml:22%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:52% 48% 60% 40%/44% 58% 42% 56%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:11.1s;animation-delay:-6.7s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #ffffff"><img src="uploads/IMG_8515.JPG" alt="" style="width:100%;height:100%;object-fit:cover;object-position:55% 55%;display:block"></div>
+    <div class="bb pop" tabindex="0" data-k="t" data-len="178" style="--ml:40%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:42% 58% 48% 52%/52% 42% 58% 48%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:12.1s;animation-delay:-8.0s;background:#b8eefc;border:clamp(6px,.7vw,10px) solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:11%"><div><span style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5">I’ve worked solo, in startups and in large corporates. What I remember most are the places where people come first and work second. Somehow, that’s where the best work gets done.</span></div></div>
+    <div class="bb pop" tabindex="0" data-k="p" data-w="32" style="--ml:8%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:60% 40% 50% 50%/46% 54% 46% 54%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:11.7s;animation-delay:-2.8s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #dcf76e"><img src="uploads/IMG_7279.JPG" alt="" style="width:100%;height:100%;object-fit:cover;object-position:55% 45%;display:block"></div>
+    <div class="bb pop" tabindex="0" data-k="t" data-len="139" style="--ml:30%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:9.0s;animation-delay:-7.7s;background:#ffffff;border:clamp(6px,.7vw,10px) solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:11%"><div><span style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5">Obviously, I bake my own bread when I have time. My sourdough has recently passed due to a sabbatical and I'm still mourning. RIP to <i>Testo</i>.</span></div></div>
+    <div class="bb pop" tabindex="0" data-k="p" data-w="21" style="--ml:4%;position:absolute;left:0;top:0;width:260px;height:260px;box-sizing:border-box;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;box-shadow:0 18px 40px rgba(60,40,120,.18);animation-duration:9.8s;animation-delay:-3.8s;overflow:hidden;background:#fff;border:clamp(6px,.9vw,10px) solid #ffffff"><img src="uploads/IMG_8565.JPG" alt="" style="width:100%;height:100%;object-fit:cover;object-position:45% 65%;display:block"></div>
+  </div>
+</</section>
+
+  <section data-screen-label="Talk" style="position:relative;overflow:hidden;background:#cdbff0;padding:clamp(40px,6vw,96px) clamp(20px,5.4vw,140px) clamp(80px,10vw,150px);display:flex;justify-content:center">
+    <div class="bbT pop" tabindex="0" style="position:relative;width:min(560px,90vw);aspect-ratio:1;box-sizing:border-box;background:#fcb8d8;border:clamp(8px,1vw,12px) solid #fff;border-radius:52% 48% 56% 44%/46% 54% 46% 54%;box-shadow:0 24px 54px rgba(60,40,120,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vw,32px);text-align:center;padding:12%">
+      <h2 style="font-family:{{ fh }};margin:0;font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.02em">Thanks for popping by.</h2>
+      <a href="https://www.linkedin.com/in/anovakovic/" target="_blank" rel="noopener noreferrer" style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border-radius:999px;padding:14px 30px;display:inline-flex;text-decoration:none;transition:transform .3s,background .3s,color .3s" style-hover="transform:translateY(-2px);background:#fff;color:#1f1d2b">Get in touch</a>
+    </div>
+  </section>
+  <footer data-screen-label="Footer" style="padding:32px clamp(20px,5.4vw,140px);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-family:{{ fm }};text-transform:uppercase;letter-spacing:.16em;font-size:13px;line-height:1.6"><div style="display:flex;flex-wrap:wrap;gap:6px 24px"><a href="https://www.linkedin.com/in/anovakovic/" target="_blank" rel="noopener noreferrer" style="color:#1f1d2b">LinkedIn</a><a href="https://www.goodreads.com/user/show/33310015" target="_blank" rel="noopener" style="color:#1f1d2b">Goodreads</a></div><a href="Admin.dc.html" style="color:#55526b">Sign in</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this._lay = () => { const f = document.querySelector('.fld'), ht = document.querySelector('.ht'); if (!f || !ht) return; const W = f.parentElement.clientWidth, els = [...f.querySelectorAll('.bb')]; if (W < 760) { f.style.height = ''; f.style.marginTop = ''; els.forEach(e => { e.style.width = ''; e.style.height = ''; e.style.left = ''; e.style.top = ''; }); return; } f.style.marginTop = '0px'; const fl = f.getBoundingClientRect().left; let tr = 0; ht.querySelectorAll('h1,p,a,div').forEach(n => { tr = Math.max(tr, n.getBoundingClientRect().right - fl); }); let hh = ht.offsetHeight, ZX = tr + 40; const side = W - ZX >= 300; if (side) f.style.marginTop = -hh + 'px'; else { ZX = 0; hh = 0; } let s = 31; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; const G = 60, out = []; const sz = els.map(e => { if (e.dataset.k !== 't') return +e.dataset.w / 100 * W; const inner = e.firstElementChild; let d = Math.min(520, Math.max(280, 1.9 * Math.sqrt(211 * +e.dataset.len))); for (let k = 0; k < 14; k++) { e.style.width = e.style.height = d + 'px'; if (inner.offsetHeight <= d * .62 || d >= 620) break; d += 24; } return d; }); let cur = side ? Math.max(hh - 60, 200) : 20, bot = 0; const fits = (x, y, d) => out.every(o => Math.hypot(x + d / 2 - o.cx, y + d / 2 - o.cy) >= (d + o.d) / 2 + G); els.forEach((e, i) => { const d = sz[i]; let x, y, ok = false; if (side && e.dataset.first) { x = Math.max(ZX - 16, 0); y = 100; ok = true; } if (side && i < 3 && !ok) { for (let k = 0; k < 800 && !ok; k++) { x = ZX + rnd() * Math.max(0, W - ZX - d); y = 100 + rnd() * Math.max(0, hh - d - 100); ok = x + d <= W && fits(x, y, d); } } let c = cur, n = 0; while (!ok) { x = rnd() * Math.max(0, W - d); y = c + (rnd() - .5) * 70; n++; if (n > 300) { c += 30; n = 0; } ok = y >= (side ? 90 : 20) && !(x < ZX && y < hh) && fits(x, y, d); } out.push({ cx: x + d / 2, cy: y + d / 2, d }); e.style.left = x.toFixed(0) + 'px'; e.style.top = y.toFixed(0) + 'px'; e.style.width = e.style.height = d.toFixed(0) + 'px'; bot = Math.max(bot, y + d); if (i >= 2) cur = Math.max(cur, y + d * .35 + rnd() * 40); }); f.style.height = (bot + 60) + 'px'; }; this._lay(); window.addEventListener('resize', this._lay); setTimeout(this._lay, 500); this._pop = e => { const el = e.target.closest && e.target.closest('.pop'); if (!el || e.target.closest('a') || el.dataset.popped) return; el.dataset.popped = '1'; const still = matchMedia('(prefers-reduced-motion: reduce)').matches, par = el.offsetParent || el.parentElement, cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2, R = el.offsetWidth / 2; if (!still) { const cols = ['#ffffff', '#fcb8d8', '#dcf76e', '#b8eefc', '#6a67f7']; for (let i = 0; i < 16; i++) { const a = Math.random() * 6.283, d = R * (.8 + Math.random() * .7), sz = 6 + Math.random() * 12, p = document.createElement('i'); p.style.cssText = 'position:absolute;z-index:6;pointer-events:none;border-radius:50%;left:' + (cx - sz / 2) + 'px;top:' + (cy - sz / 2) + 'px;width:' + sz + 'px;height:' + sz + 'px;background:' + cols[i % 5]; par.appendChild(p); p.animate([{ transform: 'translate(' + Math.cos(a) * R * .8 + 'px,' + Math.sin(a) * R * .8 + 'px) scale(1)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * d * 1.3 + 'px,' + Math.sin(a) * d * 1.3 + 'px) scale(.2)', opacity: 0 }], { duration: 450 + Math.random() * 350, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => p.remove(); } } const pa = el.animate(still ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.1)', opacity: 1, offset: .4 }, { transform: 'scale(1.22)', opacity: 0 }], { duration: still ? 120 : 220, fill: 'forwards' }); el.style.pointerEvents = 'none'; setTimeout(() => { pa.cancel(); el.style.pointerEvents = ''; delete el.dataset.popped; if (!still) el.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 550, easing: 'ease-out' }); }, 7000); }; document.addEventListener('click', this._pop); this._pk = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('pop')) { e.preventDefault(); this._pop(e); } }; document.addEventListener('keydown', this._pk); this.reveal(); this._t = setInterval(() => this.reveal(), 300); this._s = () => this.reveal(); window.addEventListener('scroll', this._s, { passive: true }); }
+  componentWillUnmount() { cancelAnimationFrame(this._raf); this._ro && this._ro.disconnect(); this._io && this._io.disconnect(); this._cv && this._cv.remove(); this._sec && this._sec.removeEventListener('mousemove', this._mm); this._sec.removeEventListener('mouseleave', this._ml); clearInterval(this._t); window.removeEventListener('scroll', this._s); }
+  reveal() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this._seen = this._seen || new WeakSet(); this._hid = this._hid || new Set();
+    const vh = window.innerHeight;
+    document.querySelectorAll('section:not([data-screen-label="Home"]) > *, section:not([data-screen-label="Home"]) > div > *').forEach(el => {
+      if (this._seen.has(el) || el.tagName === 'DC-IMPORT') return;
+      this._seen.add(el);
+      if (el.getBoundingClientRect().top < vh * 0.94) return;
+      const i = Array.prototype.indexOf.call(el.parentNode.children, el), d = Math.min(i, 4) * 100;
+      el.style.opacity = '0'; el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity .8s cubic-bezier(.2,.7,.2,1) ' + d + 'ms, transform .8s cubic-bezier(.2,.7,.2,1) ' + d + 'ms';
+      this._hid.add(el);
+    });
+    this._hid.forEach(el => {
+      if (!el.isConnected) { this._hid.delete(el); return; }
+      if (el.getBoundingClientRect().top < vh * 0.94) { el.style.opacity = '1'; el.style.transform = 'none'; this._hid.delete(el); }
+    });
+  }
+  renderVals() {
+    const P = { plex: ["'IBM Plex Sans',sans-serif", "'IBM Plex Sans',sans-serif", "'IBM Plex Mono',monospace"], grotesk: ["'Space Grotesk',sans-serif", "'DM Sans',sans-serif", "'DM Mono',monospace"], editorial: ["'Instrument Serif',serif", "'Instrument Sans',sans-serif", "'JetBrains Mono',monospace"], literary: ["'Newsreader',serif", "'Public Sans',sans-serif", "'IBM Plex Mono',monospace"], mincho: ["'Shippori Mincho',serif", "'Zen Kaku Gothic New',sans-serif", "'DM Mono',monospace"], zen: ["'Zen Old Mincho',serif", "'Zen Maru Gothic',sans-serif", "'DM Mono',monospace"], nordic: ["'Cormorant Garamond',serif", "'Jost',sans-serif", "'DM Mono',monospace"], muji: ["'Zen Kaku Gothic New',sans-serif", "'Zen Kaku Gothic New',sans-serif", "'DM Mono',monospace"], playful: ["'Bricolage Grotesque',sans-serif", "'Figtree',sans-serif", "'DM Mono',monospace"] };
+    const fm = P.plex[2], fh = "'DM Serif Display',serif", fb = "'Newsreader',serif";
+    return { fh, fb, fm, pgAnim: this.state.fly ? 'pgFly 1.4s ease-in forwards' : 'none', pgLabel: this.state.fly ? 'Pigeon dispatched' : 'Send me a pigeon', sendPigeon: () => { clearTimeout(this._pg); this.setState({ fly: true }); this._pg = setTimeout(() => this.setState({ fly: false }), 3500); }, handsRef: el => { if (el && el !== this._hc) { this._hc = el; this.hands(el); } } }; }
+  hands(ph) {
+    const sec = ph.closest('section'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 260px),rgba(0,0,0,.55) calc(100% - 150px),rgba(0,0,0,.18) calc(100% - 60px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 260px),rgba(0,0,0,.55) calc(100% - 150px),rgba(0,0,0,.18) calc(100% - 60px),transparent 100%)';
+    sec.insertBefore(cv, sec.firstChild); this._cv = cv;
+        const img = new Image(); img.src = 'uploads/pasted-1794215754276-0.png';
+    let w = 0, tm, pts = [], SW = 0, SH = 0, dpr = 1, vis = true;
+    const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const build = () => {
+      const sr = sec.getBoundingClientRect(), pr = ph.getBoundingClientRect();
+      SW = sec.clientWidth; SH = sec.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = SW * dpr; cv.height = SH * dpr;
+      const tx = pr.left - sr.left, ty = pr.top - sr.top, tw = Math.round(pr.width), th = Math.round(pr.width * 1086 / 1130);
+      this._pr = { x: tx, y: ty, w: tw, h: th };
+      const m = document.createElement('canvas'); m.width = tw; m.height = th;
+      const g = m.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 1130, 1086, 0, 0, tw, th);
+      const K = 1.15, gw = Math.round(tw * K), gh = Math.round(th * K); m.width = gw; m.height = gh; g.drawImage(img, 0, 0, 1130, 1086, 0, 0, gw, gh);
+      { const kx = gw / 1130, ky = gh / 1086, gd = g.createRadialGradient(421 * kx, 456 * ky, 0, 421 * kx, 456 * ky, 17 * kx); gd.addColorStop(0, 'rgba(196,196,196,1)'); gd.addColorStop(.7, 'rgba(196,196,196,.95)'); gd.addColorStop(1, 'rgba(196,196,196,0)'); g.fillStyle = gd; g.fillRect(380 * kx, 415 * ky, 82 * kx, 82 * ky); }
+      const px = g.getImageData(0, 0, gw, gh).data; pts = []; this._fc = null;
+      const D = new Float32Array(gw * gh);
+      for (let i = 0; i < gw * gh; i++) { const lum = (px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11) / 255; D[i] = sm(.08, .95, 1 - lum) * .9; }
+      for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+        const i = y * gw + x, old = D[i], nw = old > .5 ? 1 : 0, er = old - nw; D[i] = nw;
+        if (x + 1 < gw) D[i + 1] += er * 7 / 16;
+        if (y + 1 < gh) { if (x > 0) D[i + gw - 1] += er * 3 / 16; D[i + gw] += er * 5 / 16; if (x + 1 < gw) D[i + gw + 1] += er / 16; }
+        if (nw) pts.push({ vis: Math.random() < .08, hx: tx + (x + .5) / K, hy: ty + (y + .5) / K, sx: Math.random() * SW, sy: Math.random() * SH, t: Math.random() * .6 + (y / gh) * .25, ph: Math.random() * 6.283, sp: .4 + Math.random() * .9, swirl: (Math.random() - .5) * 220, stray: false });
+      }
+      const base = pts.slice(), nStray = Math.min(4200, Math.round(base.length * .4)) + Math.round(SW * SH / 7000);
+      for (let k = 0; k < nStray; k++) {
+        const o = base[(Math.random() * base.length) | 0], ang = Math.random() * 6.283, far = Math.random() < .3, dist = far ? 150 + Math.random() * 420 : 10 + Math.pow(Math.random(), 1.5) * 260;
+        pts.push({ hx: 0, hy: 0, sx: Math.random() * SW, sy: Math.random() * SH, fall: 9 + Math.random() * 22, t: 0, ph: Math.random() * 6.283, sp: .35 + Math.random() * .8, am: 10 + Math.random() * 26, swirl: 0, stray: true });
+      }
+    };
+    const ctx = cv.getContext('2d'), t0 = performance.now(), y0 = window.scrollY; let cur = still ? 1 : 0;
+    const draw = (now, p) => {
+      const T = now / 1000;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, SW, SH); ctx.fillStyle = '#bcc9d1';
+      const span = .5, tr = (this._tr = (this._tr || []).filter(q => now - q.t < 2600)), hold = p >= 1 && !this._act && !tr.length, fx = this.props.pointEffect || 'smoke', big = fx !== 'drag', RR = fx === 'smoke' ? 300 : fx === 'gust' ? 300 : fx === 'part' ? 260 : fx === 'eddy' ? 230 : 85, R2 = RR * RR, LIFE = fx === 'smoke' ? 2600 : big ? 1800 : 800, spr = fx === 'smoke' ? .016 : fx === 'gust' ? .026 : fx === 'part' ? .024 : big ? .03 : .055, dmp = fx === 'smoke' ? .955 : fx === 'gust' || fx === 'part' ? .93 : big ? .91 : .86;
+      if (hold) {
+        if (!this._fc) { const fc = document.createElement('canvas'); fc.width = SW * dpr; fc.height = SH * dpr; const f = fc.getContext('2d'); f.scale(dpr, dpr); f.fillStyle = '#2a2a2e'; for (const d of pts) if (!d.stray) f.fillRect(d.hx, d.hy, 1, 1); this._fc = fc; }
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(this._fc, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      let act = false, cs = '';
+      for (const d of pts) {
+        if (hold && !d.stray) continue;
+        let x, y;
+        const wx = Math.sin(T * d.sp + d.ph), wy = Math.cos(T * d.sp * .8 + d.ph * 1.7);
+        if (d.stray) { const am = d.am || 20; x = d.sx + Math.sin(T * d.sp * .6 + d.ph) * am + T * 3; y = ((d.sy + T * d.fall) % (SH + 16) + SH + 16) % (SH + 16) - 8; x = ((x % SW) + SW) % SW; }
+        else if (p >= 1) {
+          let ox = d.ox || 0, oy = d.oy || 0, vx = d.vx || 0, vy = d.vy || 0;
+          for (let k = 0; k < tr.length; k++) { const q = tr[k], dx = d.hx + ox - q.x, dy = d.hy + oy - q.y, r2 = dx * dx + dy * dy; if (r2 > R2) continue; const r = Math.sqrt(r2) || 1, w = (fx === 'part' || fx === 'gust' || fx === 'smoke' ? .5 * (1 + Math.cos(Math.PI * r / RR)) : Math.pow(1 - r / RR, 1.5)) * Math.max(0, 1 - (now - q.t) / LIFE), sp = q.s;
+            if (fx === 'drag') { vx += q.vx * w * .06; vy += q.vy * w * .06; }
+            else if (fx === 'part') { const side = dx * q.nx + dy * q.ny > 0 ? 1 : -1; const sm = Math.min(1, Math.abs(dx * q.nx + dy * q.ny) / 40) * side; vx += q.nx * sm * w * sp * .13; vy += q.ny * sm * w * sp * .13; }
+            else if (fx === 'smoke') { const tb = d.ph; vx += (Math.sin((d.hy + oy) * .025 + T * 1.2 + tb) * .9 + q.vx * .02) * w * (.25 + sp * .05); vy += (-.55 + Math.cos((d.hx + ox) * .02 - T * 1.0 + tb * 1.7) * .7) * w * (.25 + sp * .05); }
+            else if (fx === 'eddy') { vx += (-dy / r * .9 + dx / r * .25) * w * sp * .5; vy += (dx / r * .9 + dy / r * .25) * w * sp * .5; }
+            else { const wv = Math.sin(r * .045 - T * 4); vx += (q.vx * .14 + q.nx * wv * sp * .2) * w; vy += (q.vy * .14 + q.ny * wv * sp * .2) * w; } }
+          vx = (vx - ox * spr) * dmp; vy = (vy - oy * spr) * dmp; ox += vx; oy += vy; d.ox = ox; d.oy = oy; d.vx = vx; d.vy = vy;
+          if (ox * ox + oy * oy > .04 || vx * vx + vy * vy > .01) act = true;
+          x = d.hx + ox; y = d.hy + oy;
+        }
+        else {
+          const u = Math.min(1, Math.max(0, (p * (1 + span) - d.t) / span)); if (u <= 0 && !d.vis) continue; const e = u >= 1 ? 1 : 1 + 1.7 * (Math.pow(2, -7 * u) * Math.sin((u * 10 - .75) * 2.6) ), amp = 14 * (1 - e) + .6, tb = Math.pow(1 - u, 1.4);
+          x = d.sx + (d.hx - d.sx) * e + Math.sin(e * Math.PI) * d.swirl + wx * amp + (Math.sin(d.sy * .012 + T * 1.1 + d.ph) * 80 + Math.sin(d.hy * .02 - T * .8) * 34) * tb;
+          y = d.sy + (d.hy - d.sy) * e + Math.sin(e * Math.PI) * d.swirl * .6 + wy * amp + (Math.cos(d.sx * .011 + T * .9 + d.ph) * 70 + 55) * tb;
+          ctx.globalAlpha = Math.min(1, u * 2.4 + .15);
+        }
+        const c = d.stray ? '#bcc9d1' : '#2a2a2e'; if (c !== cs) { ctx.fillStyle = c; cs = c; }
+        ctx.fillRect(x, y, 1, 1);
+      }
+      ctx.globalAlpha = 1; this._act = act;
+    };
+    const loop = now => {
+      if (vis) {
+        const au = Math.min(1, (now - t0) / 9000), tg = still ? 1 : 1 - Math.pow(1 - au, 2.2);
+        cur = tg; if (Math.abs(tg - cur) < .001) cur = tg;
+        draw(now, cur);
+      }
+      this._raf = requestAnimationFrame(loop);
+    };
+    const go = () => { w = sec.clientWidth; build(); if (still) draw(0, 1); else if (!this._raf) this._raf = requestAnimationFrame(loop); };
+    if (img.complete && img.naturalWidth) go(); else img.onload = go;
+    this._ro = new ResizeObserver(() => { if (!img.naturalWidth || sec.clientWidth === w) return; clearTimeout(tm); tm = setTimeout(go, 150); });
+    this._ro.observe(sec);
+    this._mm = e => {
+      if (still || !this._pr) return; const b = sec.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top, P = this._pr, L = this._lm;
+      this._lm = { x: mx, y: my };
+      if (!L || mx < P.x - 60 || mx > P.x + P.w + 60 || my < P.y - 60 || my > P.y + P.h + 60) return;
+      let vx = mx - L.x, vy = my - L.y; const sp = Math.hypot(vx, vy); if (sp < 1) return;
+      const c = Math.min(1, 42 / sp); vx *= c; vy *= c; const s2 = Math.min(sp, 42);
+      (this._tr = this._tr || []).push({ x: mx, y: my, vx, vy, nx: -vy / s2, ny: vx / s2, s: s2, t: performance.now() }); if (this._tr.length > 26) this._tr.shift();
+    };
+    this._ml = () => { this._lm = null; };
+    sec.addEventListener('mousemove', this._mm); sec.addEventListener('mouseleave', this._ml); this._sec = sec;
+    this._io = new IntersectionObserver(e => { vis = e[0].isIntersecting; }); this._io.observe(sec);
+  }
+}
+</script>
+</body>
+</html>

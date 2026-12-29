@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>body{margin:0;background:#fff}a{color:#202022;text-decoration:none}a:hover{color:#6a67f7}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #6a67f7;outline-offset:2px}::selection{background:#dcdbff}</style>
+</helmet>
+<div style="height:100vh;display:flex;flex-direction:column;background:#fff;color:#202022;font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden">
+  <header style="flex:none;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px;border-bottom:1px solid #e6e6ea;box-sizing:border-box">
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="Aleksandra Portfolio v4.dc.html" style="display:inline-flex;line-height:0" title="Home"><span aria-label="Aleksandra" style="font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:24px;line-height:1;letter-spacing:-.03em;color:#202022">an</span></a>
+      <span style="font-weight:500">Content</span>
+    </div>
+    <sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:20px"><a href="Aleksandra Portfolio v4.dc.html" style="font-size:13px;color:#55555c">View site ↗</a><a href="#" onClick="{{ logout }}" style="font-size:13px;color:#55555c">Sign out</a></div></sc-if>
+  </header>
+
+  <sc-if value="{{ guest }}" hint-placeholder-val="{{ true }}">
+    <main data-screen-label="Login" style="flex:1;background:#f5f5f7;display:flex;align-items:center;justify-content:center;padding:24px">
+      <form onSubmit="{{ login }}" style="width:340px;max-width:100%;background:#fff;border:1px solid #e6e6ea;border-radius:16px;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+        <h1 style="margin:0;font-weight:600;font-size:22px;letter-spacing:-.01em">Sign in</h1>
+        <p style="margin:0;color:#55555c">Manage everything on the site.</p>
+        <input type="password" placeholder="Passphrase" onInput="{{ setPw }}" style="font:inherit;font-size:15px;background:#fff;border:1px solid #d5d5da;border-radius:8px;padding:9px 12px;outline:none;color:#202022;width:100%;box-sizing:border-box"></input>
+        <div style="font-size:13px;color:#a1432f;min-height:20px">{{ err }}</div>
+        <button type="submit" style="font:inherit;font-weight:500;background:#202022;color:#fff;border:0;border-radius:8px;padding:10px 20px;cursor:pointer">Enter</button>
+      </form>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="CMS" style="flex:1;min-height:0;display:flex">
+    <aside style="flex:none;width:224px;background:#f5f5f7;border-right:1px solid #e6e6ea;padding:16px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;overflow:auto">
+      <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:#8a8a92;padding:4px 10px 8px">Collections</div>
+      <sc-for list="{{ colls }}" as="c" hint-placeholder-count="5">
+        <a href="#" onClick="{{ c.pick }}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.fw }}"><span>{{ c.label }}</span><span style="font-size:12px;color:#8a8a92">{{ c.count }}</span></a>
+      </sc-for>
+      <div style="margin-top:auto;padding:16px 10px 0;font-size:12px;color:#8a8a92;line-height:1.55">Edits are saved in this browser. Use Export to send a collection’s file for the live site.</div>
+    </aside>
+
+    <section style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div style="flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 20px;border-bottom:1px solid #e6e6ea">
+        <div style="display:flex;align-items:baseline;gap:10px"><h1 style="margin:0;font-weight:600;font-size:18px;letter-spacing:-.01em">{{ collLabel }}</h1><span style="color:#8a8a92;font-size:13px">{{ shown }}</span></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <input type="text" placeholder="Search" value="{{ q }}" onInput="{{ setQ }}" style="font:inherit;font-size:13px;background:#f5f5f7;border:1px solid transparent;border-radius:8px;padding:6px 12px;outline:none;color:#202022;width:200px;box-sizing:border-box"></input>
+          <button type="button" onClick="{{ exportJson }}" style="font:inherit;font-size:13px;background:#fff;color:#202022;border:1px solid #d5d5da;border-radius:8px;padding:6px 12px;cursor:pointer">Export</button>
+          <button type="button" onClick="{{ addItem }}" style="font:inherit;font-size:13px;font-weight:500;background:#6a67f7;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer">+ Add item</button>
+        </div>
+      </div>
+
+      <div style="flex:1;min-height:0;display:flex">
+        <div style="flex:1;min-width:0;overflow:auto">
+          <div style="display:grid;grid-template-columns:{{ cols }};gap:0 16px;align-items:center;padding:8px 20px;position:sticky;top:0;background:#fff;border-bottom:1px solid #e6e6ea;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:#8a8a92;z-index:1">
+            <span></span><sc-for list="{{ heads }}" as="h" hint-placeholder-count="4"><span>{{ h }}</span></sc-for>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+            <div onClick="{{ r.pick }}" style="display:grid;grid-template-columns:{{ cols }};gap:0 16px;align-items:center;padding:8px 20px;border-bottom:1px solid #f0f0f3;cursor:pointer;background:{{ r.bg }}">
+              <div ref="{{ r.ref }}" style="width:36px;height:36px;border-radius:6px;background:#ececf0;overflow:hidden"></div>
+              <span style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.a }}</span>
+              <span style="color:#55555c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.b }}</span>
+              <span style="color:#55555c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.c }}</span>
+              <span><span style="font-size:12px;padding:2px 10px;border-radius:999px;background:{{ r.pillBg }};color:{{ r.pillFg }}">{{ r.d }}</span></span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ emptyRows }}" hint-placeholder-val="{{ false }}"><div style="padding:48px 20px;text-align:center;color:#8a8a92">Nothing here yet.</div></sc-if>
+        </div>
+
+        <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+        <aside style="flex:none;width:min(440px,46%);border-left:1px solid #e6e6ea;display:flex;flex-direction:column;min-height:0;background:#fff">
+          <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid #e6e6ea"><span style="font-weight:600">{{ heading }}</span><a href="#" onClick="{{ close }}" style="color:#55555c;font-size:18px;line-height:1">×</a></div>
+          <div style="flex:1;min-height:0;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:18px">
+            <sc-for list="{{ fields }}" as="f" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:#8a8a92">{{ f.label }}</div>
+                <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ false }}"><input type="text" value="{{ f.value }}" onInput="{{ f.set }}" style="font:inherit;font-size:14px;background:#f5f5f7;border:1px solid transparent;border-radius:8px;padding:8px 12px;outline:none;color:#202022;width:100%;box-sizing:border-box"></input></sc-if>
+                <sc-if value="{{ f.isDate }}" hint-placeholder-val="{{ false }}"><input type="{{ f.dtype }}" value="{{ f.value }}" onInput="{{ f.set }}" style="font:inherit;font-size:14px;background:#f5f5f7;border:1px solid transparent;border-radius:8px;padding:8px 12px;outline:none;color:#202022;width:200px;box-sizing:border-box"></input></sc-if>
+                <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}"><textarea rows="{{ f.rows }}" value="{{ f.value }}" onInput="{{ f.set }}" style="font:inherit;font-size:14px;line-height:1.65;background:#f5f5f7;border:1px solid transparent;border-radius:8px;padding:10px 12px;outline:none;color:#202022;width:100%;box-sizing:border-box;resize:vertical"></textarea></sc-if>
+                <sc-if value="{{ f.isChips }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="3"><span onClick="{{ c.pick }}" style="cursor:pointer;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</span></sc-for></div></sc-if>
+                <sc-if value="{{ f.isRating }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;padding:6px 0"><sc-for list="{{ f.dots }}" as="d" hint-placeholder-count="5"><span onClick="{{ d.pick }}" style="cursor:pointer;width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:1px solid #6a67f7;background:{{ d.fill }}"></span></sc-for></div></sc-if>
+                <sc-if value="{{ f.isImage }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><div ref="{{ f.ref }}" style="width:100%;aspect-ratio:16/9;border-radius:8px;background:#ececf0;overflow:hidden"></div><input type="text" placeholder="Image URL" value="{{ f.value }}" onInput="{{ f.set }}" style="font:inherit;font-size:13px;background:#f5f5f7;border:1px solid transparent;border-radius:8px;padding:8px 12px;outline:none;color:#202022;width:100%;box-sizing:border-box"></input></div></sc-if>
+                <sc-if value="{{ f.isGallery }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px"><sc-for list="{{ f.thumbs }}" as="t" hint-placeholder-count="3"><div style="position:relative"><div ref="{{ t.ref }}" style="width:100%;aspect-ratio:1;border-radius:8px;background:#ececf0;overflow:hidden"></div><div style="position:absolute;left:4px;right:4px;bottom:4px;display:flex;justify-content:space-between;gap:4px"><span onClick="{{ t.left }}" style="cursor:pointer;width:22px;height:22px;border-radius:50%;background:#fff;text-align:center;line-height:22px;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.25)">‹</span><span onClick="{{ t.remove }}" style="cursor:pointer;width:22px;height:22px;border-radius:50%;background:#fff;text-align:center;line-height:22px;font-size:14px;color:#a1432f;box-shadow:0 1px 4px rgba(0,0,0,.25)">×</span><span onClick="{{ t.right }}" style="cursor:pointer;width:22px;height:22px;border-radius:50%;background:#fff;text-align:center;line-height:22px;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.25)">›</span></div></div></sc-for></div>
+                  <label style="cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed #b9b9c2;border-radius:8px;padding:14px;color:#55555c;font-size:13px">+ Upload images<input type="file" accept="image/*" multiple onChange="{{ f.onFiles }}" style="display:none"></input></label>
+                  <input type="text" placeholder="…or paste an image URL and press Enter" onKeyDown="{{ f.onUrl }}" style="font:inherit;font-size:13px;background:#f5f5f7;border:1px solid transparent;border-radius:8px;padding:8px 12px;outline:none;color:#202022;width:100%;box-sizing:border-box"></input>
+                </div></sc-if>
+                <sc-if value="{{ f.hasHint }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#8a8a92">{{ f.hint }}</div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="flex:none;display:flex;align-items:center;gap:14px;padding:12px 20px;border-top:1px solid #e6e6ea">
+            <button type="button" onClick="{{ save }}" style="font:inherit;font-size:13px;font-weight:500;background:#6a67f7;color:#fff;border:0;border-radius:8px;padding:8px 18px;cursor:pointer">Save</button>
+            <a href="#" onClick="{{ remove }}" style="font-size:13px;color:#a1432f">Delete</a>
+            <span style="margin-left:auto;font-size:13px;color:#1f7a3d">{{ msg }}</span>
+          </div>
+        </aside>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;adminPassword&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Zvoncica1989&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Access&quot;}}">
+class Component extends DCLogic {
+  state = { auth: sessionStorage.getItem('owner') === '1', pw: '', err: '', coll: 'books', items: null, q: '', filter: 'all', sel: null, msg: '' };
+  componentDidMount() {
+    import('./cms.js').then(async m => {
+      this._m = m;
+      const ls = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+      let posts = m.localPosts(); if (!posts) { posts = await m.loadPosts({ drafts: true }); m.saveLocal(posts); }
+      let books = m.localBooks(); if (!books) { books = await m.seedBooks(); m.saveBooksLocal(books); }
+      let dest = ls('cms-dest-v2');
+      if (!dest) {
+        dest = [];
+        try {
+          const idx = await (await fetch('./destinations/index.json')).json();
+          const fr = await (await fetch('./content/framer-destinations.json')).json();
+          for (const d of fr) {
+            if (idx.thumbs[d.id]) { try { const j = await (await fetch('./destinations/' + d.id + '.json')).json(); dest.push({ ...d, title: j.title, lang: j.lang, text: j.text, photos: (j.images || []).length, hero: 'https://framerusercontent.com/images/' + idx.thumbs[d.id] + '?width=600' }); continue; } catch (e) {} }
+            dest.push({ ...d, hero: '' });
+          }
+        } catch (e) {}
+      }
+      let cases = ls('cms-cases-v2');
+      if (!cases) {
+        cases = [];
+        try {
+          const rich = this.cases(), map = { '08high-seas': 'lineflow', '06azimuth': 'azimuth', '07ideation-vibe-coding': 'design-process' };
+          const fr = await (await fetch('./content/framer-projects.json')).json();
+          cases = fr.map(p => { const r = rich.find(x => x.id === map[p.id]); const first = (p.text.split('\n\n')[0] || '').slice(0, 180); return r ? { ...r, id: p.id, text: p.text, sections: r.sections } : { id: p.id, title: p.title.replace(/\.$/, ''), kicker: 'Case study', tagline: first, value: '', hero: '', outcomes: '', quote: '', sections: p.sections, text: p.text }; });
+        } catch (e) {}
+      }
+      this.setState({ items: { posts, books, cases, dest, quotes: ls('cms-quotes') || this.quotes() } });
+    });
+  }
+  cases() {
+    const F = 'https://framerusercontent.com/images/';
+    return [
+      { id: 'lineflow', title: 'LineFlow', kicker: 'Case study · Ag & Trading · 2026', tagline: 'An AI-powered business intelligence dashboard that highlights missed opportunities and reveals unexplored market potential.', value: '$80M potential value in missed business', hero: F + 'MPWen6O63GmaUrpipXJaI6RgM.png?width=1920', outcomes: '$80M | Potential revenue by understanding the open demand.\n3 → 1 | More than 15 desks aligned on a single process.\n8 | Team members aligned on process and value proposition.', quote: 'From a fragmented app with unclear direction to a focused product initiative grounded in user research, business value and data strategy.', sections: 'The challenge, One person three roles, Starting point, Process, Direction, Roadmap' },
+      { id: 'azimuth', title: 'Voyage Tracker', kicker: 'Case study · Desktop to canvas app', tagline: 'Reviving a 12-year-old desktop tool into a vessel tracking and analytics powerhouse.', value: 'Azimuth: from chaos to progress', hero: F + '08mTR2njVP2UyANm8zrLAMQgMDo.png?width=2000', outcomes: '12+ | Year-old desktop tool rebuilt as a canvas-based app.\n1 | Pattern library, shipped fast and ready to scale into the design system.', quote: 'Azimuth proved team stability and clear roles are key to impactful, user-friendly design. Took the hits, fixed the problems, made things better.', sections: 'The context, Process: ideation, Process: requirements and design, Process: testing and data, How to deal with challenges 101' },
+      { id: 'design-process', title: 'I broke the design process…', kicker: 'Process design · Change management · Strategy', tagline: 'So that I could come up with a better one.', value: '$2M+ saved on external tools', hero: F + '34Snrf2HPm6lCHpLC0NO5MmH8.png?width=1920', outcomes: '$2M+ | External licensing costs avoided by an evidence-backed case for going internal.\n$50k+ | Saved from the faster ideation cycle alone.\nDays | From brief to stakeholder-facing prototype. Previously weeks to months.\n3 roles | Merchants, originators, data scientists, involved from day one.', quote: 'Vibe coding is a fantastic accelerant. It’s a terrible replacement for collaboration, and this is where we thrive. Unicorns don’t scale; clear roles are what let good work survive complexity.', sections: 'The challenge, Six tools tested, Vibe coding + problem framing, A $500K decision, Roadmap, What I’d do differently' }
+    ];
+  }
+  quotes() {
+    return [
+      { id: 'q1', q: '“Ale is a very talented Product Designer. Her designs were always clean, complete, and well-documented. […] She always came with big ideas and with the ability to execute on them.”', who: 'Andy McFee', role: 'Creative UX Leader, beqom' },
+      { id: 'q2', q: 'She has a lot of creativity and so much positive energy! […] she was always constructive and provided a lot of creative ideas, taking into account the technical details needed for the implementation. And more importantly, she has the user in mind!', who: 'Benoit Gradit', role: 'Senior Application Programmer at Epic Games' }
+    ];
+  }
+  key(c) { return c === 'cases' || c === 'dest' ? 'cms-' + c + '-v2' : 'cms-' + c; }
+  today() { return new Date().toISOString().slice(0, 10); }
+  put(coll, rec, msg) {
+    const m = this._m, items = this.state.items, list = items[coll], pad = n => String(n).padStart(2, '0');
+    const next = list.some(x => x.id === rec.id) ? list.map(x => x.id === rec.id ? rec : x) : [rec, ...list];
+    const all = { ...items, [coll]: next };
+    if (coll === 'posts') m.saveLocal(next); else if (coll === 'books') m.saveBooksLocal(next); else localStorage.setItem(this.key(coll), JSON.stringify(next));
+    this.setState({ items: all, sel: rec, msg });
+  }
+  renderVals() {
+    const m = this._m, st = this.state, coll = st.coll, items = st.items || { posts: [], books: [], cases: [], dest: [], quotes: [] }, sel = st.sel, S = m ? m.SECTIONS : [];
+    const pad = n => String(n).padStart(2, '0'), q = st.q.toLowerCase();
+    const LAB = { books: 'What I’m reading', cases: 'What I’m creating', dest: 'Where I’ve been' };
+    const HEADS = { posts: ['Title', 'Section', 'Date', 'Status'], books: ['Title', 'Author', 'Read', 'Score'], cases: ['Title', 'Kicker', 'Headline value', 'Status'], dest: ['Title', 'Language', 'Photos', 'Status'], quotes: ['Quote', 'Person', 'Role', 'Status'] };
+    const slabel = id => (S.find(s => s.id === id) || {}).label || id;
+    const PUB = ['#e4f5e9', '#1f7a3d'], DRF = ['#efeff2', '#55555c'];
+    const rowOf = r => {
+      if (coll === 'posts') return { img: r.hero, a: r.title, b: slabel(r.section), c: m ? m.fmt(r.date) : '', d: r.status, p: r.status === 'published' ? PUB : DRF, s: [r.title, r.summary] };
+      if (coll === 'books') return { img: '', a: r.en ? r.title + ' (' + r.en + ')' : r.title, b: r.author, c: r.exact ? r.date : 'shelved ' + r.y, d: r.rating ? '★'.repeat(r.rating) : 'unrated', p: DRF, s: [r.title, r.en, r.author] };
+      if (coll === 'cases') return { img: r.hero, a: r.title, b: r.kicker, c: r.value || (r.tagline || '').slice(0, 70), d: 'published', p: PUB, s: [r.title, r.tagline] };
+      if (coll === 'dest') return { img: r.hero, a: r.title, b: r.lang === 'it' ? 'Italian' : r.lang === 'en' ? 'English' : r.lang, c: r.photos ? r.photos + ' photos' : '—', d: 'published', p: PUB, s: [r.title] };
+      return { img: '', a: r.q, b: r.who, c: r.role, d: 'published', p: PUB, s: [r.q, r.who] };
+    };
+    const rows = items[coll].filter(r => coll !== 'posts' || st.filter === 'all' || r.section === st.filter).filter(r => !q || rowOf(r).s.join(' ').toLowerCase().includes(q))
+      .sort((a, b) => coll === 'posts' ? (b.date || '').localeCompare(a.date || '') || String(b.id).localeCompare(String(a.id)) : coll === 'books' ? (b.sort || '').localeCompare(a.sort || '') : 0)
+      .map(r => { const o = rowOf(r), on = sel && sel.id === r.id; return { a: o.a, b: o.b, c: o.c, d: o.d, pillBg: o.p[0], pillFg: o.p[1], bg: on ? '#f1f0ff' : '#fff', ref: el => m && el && m.pic(el, o.img ? o.img.replace('w=1800', 'w=200') : ''), pick: () => this.setState({ sel: coll === 'books' ? { ...r, en: r.en || '', note: r.note || '', month: r.y + '-' + pad(r.m || 1) } : { ...r }, msg: '' }) }; });
+    const set = k => e => this.setState({ sel: { ...this.state.sel, [k]: e.target.value }, msg: '' });
+    const setv = (k, v) => () => this.setState({ sel: { ...this.state.sel, [k]: v }, msg: '' });
+    const T = (label, k, extra) => ({ label, value: sel ? sel[k] || '' : '', set: set(k), isText: true, ...extra });
+    const A = (label, k, rows, hint) => ({ label, value: sel ? sel[k] || '' : '', set: set(k), isArea: true, rows, hint, hasHint: !!hint });
+    const D = (label, k, dtype) => ({ label, value: sel ? sel[k] || '' : '', set: set(k), isDate: true, dtype });
+    const C = (label, k, opts) => ({ label, isChips: true, chips: opts.map(([v, l]) => { const on = sel && sel[k] === v; return { label: l, bd: on ? '#6a67f7' : '#d5d5da', bg: on ? '#6a67f7' : '#fff', fg: on ? '#fff' : '#202022', pick: setv(k, v) }; }) });
+    const I = (label, k) => ({ label, value: sel ? sel[k] || '' : '', set: set(k), isImage: true, ref: el => m && el && m.pic(el, sel && sel[k] ? sel[k].replace('w=1800', 'w=700') : '') });
+    const R = (label, k) => ({ label, isRating: true, dots: [1, 2, 3, 4, 5].map(n => ({ fill: sel && n <= sel.rating ? '#6a67f7' : 'transparent', pick: setv(k, sel && sel.rating === n ? 0 : n) })) });
+    const G = () => {
+      const g = (sel && sel.gallery) || [], setG = arr => this.setState({ sel: { ...this.state.sel, gallery: arr }, msg: '' });
+      const mv = (i, d) => () => { const n = g.slice(), j = i + d; if (j < 0 || j >= n.length) return; [n[i], n[j]] = [n[j], n[i]]; setG(n); };
+      const shrink = file => new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = im.width * k; cv.height = im.height * k; cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.78)); }; im.onerror = () => res(null); im.src = r.result; }; r.readAsDataURL(file); });
+      return { label: 'Gallery', isGallery: true,
+        thumbs: g.map((u, i) => ({ ref: el => m && el && m.pic(el, u), remove: () => setG(g.filter((_, j) => j !== i)), left: mv(i, -1), right: mv(i, 1) })),
+        onFiles: async e => { const fs = [...e.target.files]; e.target.value = ''; const out = (await Promise.all(fs.map(shrink))).filter(Boolean); setG([...(this.state.sel.gallery || []), ...out]); },
+        onUrl: e => { if (e.key !== 'Enter') return; e.preventDefault(); const v = e.target.value.trim(); if (!v) return; e.target.value = ''; setG([...(this.state.sel.gallery || []), v]); } };
+    };
+    let fields = [];
+    if (sel) {
+      if (coll === 'posts') fields = [T('Title', 'title'), C('Status', 'status', [['published', 'Published'], ['draft', 'Draft']]), D('Date', 'date', 'date'), T('Summary', 'summary'), I('Hero photo', 'hero'), G(), C('Gallery layout', 'layout', [['grid', 'Grid'], ['slideshow', 'Slideshow']]), A('Story', 'text', 14, 'Blank line = new paragraph. ## Heading. [text](https://…) = link.')];
+      if (coll === 'books') fields = [T('Title', 'title'), T('English title', 'en'), T('Author', 'author'), D('Read in', 'month', 'month'), R('Score', 'rating'), A('Comment', 'note', 8)];
+      if (coll === 'cases') fields = [T('Title', 'title'), T('Kicker', 'kicker'), T('Tagline', 'tagline'), T('Headline value', 'value'), I('Hero image', 'hero'), A('Outcomes', 'outcomes', 6, 'One per line: number | description'), A('Closing quote', 'quote', 4), A('Case study text', 'text', 14, 'Imported from your Framer case study page. Headings and images are on the live page.'), { label: 'Sections', value: sel.sections || '', set: set('sections'), isText: true, hint: 'Outline only. Full section copy and images are edited in the case study page.', hasHint: true }];
+      if (coll === 'dest') fields = [T('Title', 'title'), C('Language', 'lang', [['en', 'English'], ['it', 'Italian']]), A('Travel diary', 'text', 18, (sel.photos ? sel.photos + ' photos are attached. ' : '') + '### = day heading, ## = stop heading. Sections: ' + (sel.sections || '—'))];
+      if (coll === 'quotes') fields = [A('Quote', 'q', 6), T('Person', 'who'), T('Role', 'role')];
+    }
+    const exists = sel && items[coll].some(x => x.id === sel.id);
+    const nd = new Date();
+    const blank = {
+      posts: () => ({ id: 'p' + Date.now(), title: '', section: st.filter === 'all' ? 'writing' : st.filter, date: this.today(), summary: '', hero: '', text: '', status: 'draft' }),
+      books: () => ({ id: 'u' + Date.now(), title: '', en: '', author: '', rating: 0, note: '', month: nd.getFullYear() + '-' + pad(nd.getMonth() + 1) }),
+      cases: () => ({ id: 'c' + Date.now(), title: '', kicker: '', tagline: '', value: '', hero: '', outcomes: '', quote: '', sections: '', text: '' }),
+      dest: () => ({ id: 'd' + Date.now(), title: '', lang: 'en', text: '', photos: 0, hero: '' }),
+      quotes: () => ({ id: 'q' + Date.now(), q: '', who: '', role: '' })
+    };
+    const MO = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const save = () => {
+      const s = this.state.sel;
+      if (coll === 'posts') { if (!s.title.trim()) return this.setState({ msg: 'Add a title first.' }); return this.put('posts', { ...s, title: s.title.trim(), date: s.date || this.today() }, s.status === 'published' ? 'Published to ' + slabel(s.section) + '.' : 'Saved as draft.'); }
+      if (coll === 'books') { if (!s.title.trim()) return this.setState({ msg: 'Add a title first.' }); const [y, mo] = (s.month || this.today().slice(0, 7)).split('-').map(Number); return this.put('books', { ...s, title: s.title.trim(), en: (s.en || '').trim(), author: (s.author || '').trim(), y, m: mo, date: MO[mo - 1] + ' ' + y, exact: true, sort: y + '/' + pad(mo) + '/28', month: y + '-' + pad(mo) }, 'Saved.'); }
+      if (!(s.title || s.q || '').trim()) return this.setState({ msg: 'Fill in the first field.' });
+      this.put(coll, s, 'Saved.');
+    };
+    const fil = [{ id: 'all', label: 'All' }, ...S];
+    return {
+      authed: st.auth, guest: !st.auth, err: st.err,
+      setPw: e => this.setState({ pw: e.target.value }),
+      login: e => { e.preventDefault(); if (st.pw.trim().toLowerCase() === String(this.props.adminPassword ?? 'Zvoncica1989').toLowerCase()) { sessionStorage.setItem('owner', '1'); this.setState({ auth: true, err: '' }); } else this.setState({ err: 'Not quite. Try again.' }); },
+      logout: e => { e.preventDefault(); sessionStorage.removeItem('owner'); this.setState({ auth: false, pw: '', sel: null }); },
+      colls: Object.keys(LAB).map(id => ({ label: LAB[id], count: items[id].length, bg: coll === id ? '#fff' : 'transparent', fg: '#202022', fw: coll === id ? 500 : 400, pick: e => { e.preventDefault(); this.setState({ coll: id, sel: null, q: '', filter: 'all', msg: '' }); } })),
+      collLabel: LAB[coll], shown: rows.length + (rows.length === 1 ? ' item' : ' items'),
+      q: st.q, setQ: e => this.setState({ q: e.target.value }),
+      hasFilters: coll === 'posts', filters: fil.map(s => ({ label: s.label, bg: st.filter === s.id ? '#202022' : '#f1f1f4', fg: st.filter === s.id ? '#fff' : '#202022', pick: () => this.setState({ filter: s.id }) })),
+      cols: '36px minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,1.3fr) 96px', heads: HEADS[coll],
+      rows, emptyRows: !rows.length,
+      hasSel: !!sel, heading: (exists ? 'Edit ' : 'New ') + { posts: 'post', books: 'book', cases: 'case study', dest: 'destination', quotes: 'testimonial' }[coll],
+      fields, close: e => { e.preventDefault(); this.setState({ sel: null }); },
+      addItem: () => this.setState({ sel: blank[coll](), msg: '' }),
+      save, msg: st.msg,
+      remove: e => { e.preventDefault(); const s = this.state.sel; if (!s || !confirm('Delete this item?')) return; const next = items[coll].filter(x => x.id !== s.id); if (coll === 'posts') m.saveLocal(next); else if (coll === 'books') m.saveBooksLocal(next); else localStorage.setItem(this.key(coll), JSON.stringify(next)); this.setState({ items: { ...items, [coll]: next }, sel: null }); },
+      exportJson: () => { const out = coll === 'posts' ? items.posts.filter(p => p.status === 'published') : items[coll]; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' })); a.download = (coll === 'dest' ? 'destinations' : coll) + '.json'; a.click(); }
+    };
+  }
+}
+</script>
+</body>
+</html>
