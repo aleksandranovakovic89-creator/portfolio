@@ -19,7 +19,7 @@
 <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}"><header data-site-nav="1" style="position:fixed;top:16px;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 clamp(16px,2.5vw,40px);pointer-events:none">
     
     <nav style="pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(60,40,120,.18);font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase">
-      <a href="Aleksandra Portfolio v5.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">About</a><a href="Reading.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Read</a><a href="Travel.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Travel</a><a href="Work.dc.html" style="background:#1f1d2b;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none">Work</a>
+      <a href="index.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">About</a><a href="reading.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Read</a><a href="travel.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Travel</a><a href="work.html" style="background:#1f1d2b;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none">Work</a>
     </nav>
     
   </header></sc-if>
@@ -93,7 +93,7 @@
   <h2 style="margin:0;font-weight:600;font-size:clamp(34px,5vw,72px);line-height:1.06;letter-spacing:-.015em;max-width:14em">Perhaps I don’t have that exact experience</h2>
   <p style="margin:0;font-size:clamp(20px,2.2vw,28px);line-height:1.4;max-width:24em">But you hire people for who they are: the bubbly personality, the dirty hands, the texture of someone who’d rather build the thing than describe it. Come and meet me.</p>
   <div style="display:flex;flex-wrap:wrap;gap:14px">
-    <a href="Aleksandra Portfolio v5.dc.html" style="font-size:16px;font-weight:500;background:#202022;color:#fff;border-radius:999px;padding:14px 28px" style-hover="background:#6a67f7;color:#fff">About me →</a>
+    <a href="index.html" style="font-size:16px;font-weight:500;background:#202022;color:#fff;border-radius:999px;padding:14px 28px" style-hover="background:#6a67f7;color:#fff">About me →</a>
     <button type="button" onClick="{{ backToPick }}" style="font:inherit;font-size:16px;font-weight:500;background:transparent;border:1.5px solid #202022;border-radius:999px;padding:12px 26px;cursor:pointer;color:#202022" style-hover="color:#6a67f7">Try different interests</button>
     <button type="button" onClick="{{ openAll }}" style="font:inherit;font-size:16px;font-weight:500;background:transparent;border:1.5px solid #202022;border-radius:999px;padding:12px 26px;cursor:pointer;color:#202022" style-hover="color:#6a67f7">All projects</button>
   </div>
@@ -102,7 +102,7 @@
 
 <sc-if value="{{ isStory }}" hint-placeholder-val="{{ false }}">
 <section data-screen-label="Story hero" style="background:{{ s.bg }};padding:clamp(72px,9vw,128px) clamp(20px,5.4vw,140px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:32px">
-  <div style="display:flex;flex-wrap:wrap;gap:8px 28px"><a href="Work.dc.html" style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#202022;border:1.5px solid #202022;border-radius:999px;padding:10px 20px;display:inline-flex" style-hover="background:#202022;color:#fff">← What I’m creating</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px 28px"><a href="work.html" style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#202022;border:1.5px solid #202022;border-radius:999px;padding:10px 20px;display:inline-flex" style-hover="background:#202022;color:#fff">← What I’m creating</a></div>
   <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ chosen }}" as="c" hint-placeholder-count="0"><span style="background:#fff;border:1px solid #cfd9dc;border-radius:999px;padding:5px 14px;font-size:15px">{{ c.label }}</span></sc-for><sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}"><span style="background:#fff;border:1px solid #cfd9dc;border-radius:999px;padding:5px 14px;font-size:15px">“{{ query }}”</span></sc-if></div>
   <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:#55555c">{{ s.kicker }}</div>
   <h1 style="margin:0;font-weight:600;font-size:clamp(38px,5.6vw,76px);line-height:1.08;letter-spacing:-.015em;max-width:12em">{{ s.title }}</h1>
@@ -224,9 +224,9 @@ class Component extends DCLogic {
   state = { gate: null, pw: '', err: '', ok: (() => { if (window.__gate || /[?&]gate/.test(location.search)) return false; try { return localStorage.getItem('work-ok') === '1'; } catch (e) { return false; } })(), slide: 0, leadOff: false, nav: false, shown: [], data: null, view: 'pick', sel: [], pid: null, query: '', draft: '', over: false };
   componentDidMount() {
     this.setState({ nav: !document.querySelector('[data-site-nav]') });
-    Promise.all([import('./portfolio-data-a.js?v=' + Date.now()), import('./portfolio-data-b.js?v=' + Date.now())]).then(([a, b]) => this.setState({ data: { F: a.F, CARDS: a.CARDS, GROUPS: a.GROUPS, P: [...a.PROJECTS_A, ...b.PROJECTS_B] } }));
+    Promise.all([import('./portfolio-data-a.js?v=' + Date.now()), import('./portfolio-data-b.js?v=' + Date.now())]).then(([a, b]) => this.setState({ data: { F: a.F, CARDS: a.CARDS, GROUPS: a.GROUPS, P: [...a.PROJECTS_A, ...b.PROJECTS_B].filter(p => p.id !== 'alpha-ds') } }));
   }
-  go(patch) { if (patch && patch.view === 'story' && !this.state.ok) { this.setState({ gate: patch, pw: '', err: '' }); return; } this.setState({ leadOff: false, slide: 0, ...patch }); try { window.scrollTo(0, 0); } catch (e) {} }
+  go(patch) { if (patch && patch.view === 'story') { const FR = {'lineflow':'https://aleksandra-no.framer.website/projects/line-flow','design-process':'https://aleksandra-no.framer.website/projects/i-broke-the-design-process','azimuth':'https://aleksandra-no.framer.website/projects/06azimuth','ppc':'https://aleksandra-no.framer.website/projects/03physical-price-capture','dash':'https://aleksandra-no.framer.website/projects/06dash-for-cash','beqom':'https://aleksandra-no.framer.website/projects/01beqom-main-projects','beqom-mobile':'https://aleksandra-no.framer.website/projects/02beqom_mobile-app','advocate':'https://aleksandra-no.framer.website/projects/04design-advocacy-at-cargill','noveto':'https://aleksandra-no.framer.website/projects/01noveto'}; if (FR[patch.pid]) { window.location.href = FR[patch.pid]; return; } } if (patch && patch.view === 'story' && !this.state.ok) { this.setState({ gate: patch, pw: '', err: '' }); return; } this.setState({ leadOff: false, slide: 0, ...patch }); try { window.scrollTo(0, 0); } catch (e) {} }
   pick(id, el) {
     const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) { this.setState({ sel: [...this.state.sel, id], shown: [...(this.state.shown || []), id] }); return; }
