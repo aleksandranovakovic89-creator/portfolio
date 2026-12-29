@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script>window.__gate=1</script>
+<script src="./scatter.js"></script>
+<script src="./pop.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400&family=Lora:ital,wght@1,400&display=swap">
+<style>.scatter.stk{display:flex!important;flex-direction:column;align-items:center;gap:24px;height:auto!important}.scatter.stk>*{position:static!important;width:min(86vw,360px)!important;height:auto!important;aspect-ratio:1}@keyframes bbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.bbT{animation:bbFloat 9s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.bbT{animation:none!important}}section[data-screen-label],footer[data-screen-label]{background:transparent!important}a:hover{color:#4b2fc4}h1,h2,h3{font-family:'DM Serif Display',serif!important;font-weight:400!important}a[style*='999px'],button{font-family:'IBM Plex Sans',sans-serif!important}body{margin:0;background:#eef59a}a{color:#202022;text-decoration:none}a:hover{color:#6a67f7}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6a67f7;outline-offset:3px}::selection{background:#dcdbff}</style>
+</helmet>
+<div style="min-height:100vh;background:#eef59a;color:#1f1d2b;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased">
+  <header data-site-nav="1" style="position:fixed;top:16px;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 clamp(16px,2.5vw,40px);pointer-events:none">
+    
+    <nav style="pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(60,40,120,.18);font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase">
+      <a href="Aleksandra Portfolio v5.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">About</a><a href="Reading.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Read</a><a href="Travel.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Travel</a><a href="Work.dc.html" style="background:#1f1d2b;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none">Work</a>
+    </nav>
+    
+  </header>
+
+  <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Gate" style="padding:clamp(72px,10vw,150px) clamp(20px,5.4vw,140px) clamp(48px,6vw,96px);min-height:80vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:28px">
+      <div class="bbT" style="container-type:inline-size;width:min(680px,100%);aspect-ratio:1;box-sizing:border-box;background:#fff;border:clamp(8px,1vw,12px) solid #fcb8d8;border-radius:54% 46% 50% 50%/46% 54% 46% 54%;box-shadow:0 24px 54px rgba(60,40,120,.2)">
+        <div style="width:100%;height:100%;box-sizing:border-box;padding:15cqw 14cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;text-align:center">
+          <h1 style="font-family:'DM Serif Display',serif;margin:0;font-weight:400;font-size:10cqw;line-height:1.04;letter-spacing:-.02em">What I’m creating</h1>
+          <p style="margin:0;font-size:3.7cqw;line-height:1.45">The work lives behind a small door, because some of it is internal and still moving. Ask me for the word and come in.</p>
+          <form onSubmit="{{ unlock }}" style="display:flex;flex-direction:column;align-items:center;gap:2.4cqw;width:100%">
+            <input type="password" placeholder="The word" onInput="{{ setPw }}" style="font:inherit;font-size:16px;text-align:left;background:#fff;border:1px solid #b9c4c8;border-radius:10px;padding:12px 14px;outline:none;color:#1f1d2b;box-sizing:border-box;width:56%">
+            <button type="submit" style="font-family:'IBM Plex Sans',sans-serif;font-size:max(14px,3cqw);font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border:0;border-radius:46% 54% 50% 50%/58% 48% 52% 42%;padding:1.8cqw 5cqw;cursor:pointer" style-hover="background:#6a67f7">Come in</button>
+          </form>
+          <div style="font-size:max(14px,3cqw);color:#a1432f;min-height:1.2em">{{ pwError }}</div>
+        </div>
+      </div>
+      <p style="margin:0;font-size:14px;line-height:1.6;max-width:560px;text-align:center;color:#55555c">The creative process, research and designs shown here belong to their author, Aleksandra Novaković, and the teams and companies she worked with. Please don’t copy, share or reuse them without her written permission.</p>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}">
+    <dc-import name="Builder" password="{{ pass }}" hint-size="100%,900px"></dc-import>
+    <section data-screen-label="Kind words" style="padding:clamp(40px,6vw,96px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px">
+      <div class="scatter" data-gap="40" data-slack="60" style="position:relative;width:100%;height:700px">
+        <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="2">
+          <figure class="bbT" data-auto="1" data-min="340" style="position:absolute;left:0;top:0;width:360px;height:360px;margin:0;box-sizing:border-box;background:#fff;border:clamp(8px,1vw,12px) solid #fcb8d8;border-radius:52% 48% 56% 44%/46% 54% 46% 54%;box-shadow:0 20px 44px rgba(60,40,120,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:12%"><blockquote style="margin:0;font-size:16px;line-height:1.5">{{ q.q }}</blockquote><figcaption style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px;line-height:1.5;color:#55555c">{{ q.who }}, {{ q.role }}</figcaption></figure>
+        </sc-for>
+      </div>
+    </section>
+    <section data-screen-label="Talk" style="position:relative;overflow:hidden;background:transparent;padding:clamp(40px,6vw,96px) clamp(20px,5.4vw,140px) clamp(80px,10vw,150px);display:flex;justify-content:center">
+    <div class="bbT pop" tabindex="0" style="position:relative;width:min(560px,90vw);aspect-ratio:1;box-sizing:border-box;background:#fcb8d8;border:clamp(8px,1vw,12px) solid #fff;border-radius:52% 48% 56% 44%/46% 54% 46% 54%;box-shadow:0 24px 54px rgba(60,40,120,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vw,32px);text-align:center;padding:12%">
+      <h2 style="font-family:'DM Serif Display',serif;margin:0;font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.02em">Got an idea? Let’s talk.</h2>
+      <a href="https://www.linkedin.com/in/anovakovic/" target="_blank" rel="noopener noreferrer" style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border-radius:999px;padding:14px 30px;display:inline-flex;text-decoration:none;transition:transform .3s,background .3s,color .3s" style-hover="transform:translateY(-2px);background:#fff;color:#1f1d2b">Get in touch</a>
+    </div>
+  </section>
+  </sc-if>
+
+  <sc-if value="{{ isPost }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Case study" style="padding:clamp(64px,9vw,120px) clamp(20px,5.4vw,140px);padding-top:clamp(56px,7vw,100px);display:flex;flex-direction:column;gap:32px">
+      <a href="#" onClick="{{ back }}" style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#6a67f7">↳ All projects</a>
+      <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#55555c">— {{ cur.kicker }}</div>
+      <h1 style="margin:0;font-weight:600;font-size:clamp(38px,6vw,84px);line-height:1.08;letter-spacing:-.015em">{{ cur.title }}</h1>
+      <p style="margin:0;font-weight:400;font-size:clamp(20px,2.2vw,30px);line-height:1.4;max-width:30em">{{ cur.tagline }}</p>
+      <div style="max-width:1100px;border-radius:28px;overflow:hidden;background:#e9eef0" ref="{{ heroRef }}"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px;max-width:960px">
+        <sc-for list="{{ cur.meta }}" as="m" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:4px"><div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;font-size:12px;color:#6a67f7">{{ m.k }}</div><div style="font-size:19px;line-height:1.5">{{ m.v }}</div></div></sc-for>
+      </div>
+    </section>
+    <sc-for list="{{ cur.sections }}" as="s" hint-placeholder-count="3">
+      <section style="background:{{ s.bg }};padding:clamp(64px,9vw,120px) clamp(20px,5.4vw,140px);padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:32px">
+        <h2 style="margin:0;font-weight:500;font-size:clamp(30px,4.2vw,56px);line-height:1.12;letter-spacing:-.01em;max-width:16em">{{ s.h }}</h2>
+        <p style="margin:0;font-weight:400;font-size:clamp(20px,2.2vw,30px);line-height:1.4;max-width:30em">{{ s.p }}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:1100px;gap:24px">
+          <sc-for list="{{ s.items }}" as="i" hint-placeholder-count="3">
+            <div style="background:#fff;border:1px solid #cfd9dc;border-radius:28px;padding:clamp(24px,3vw,44px);box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+              <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#6a67f7">{{ i.k }}</div>
+              <div ref="{{ i.ref }}" style="border-radius:14px;overflow:hidden"></div>
+              <div style="font-size:26px;font-weight:600;line-height:1.25">{{ i.h }}</div>
+              <div style="font-size:18px;line-height:1.65">{{ i.t }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+    <section style="background:#e6e5ff;padding:clamp(64px,9vw,120px) clamp(20px,5.4vw,140px);display:flex;flex-direction:column;gap:32px">
+      <div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#6a67f7">Outcomes</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+        <sc-for list="{{ cur.outcomes }}" as="o" hint-placeholder-count="3"><div style="background:#fff;border:1px solid #cfd9dc;border-radius:28px;padding:clamp(24px,3vw,44px);box-sizing:border-box;display:flex;flex-direction:column;gap:10px"><div style="font-size:clamp(44px,5vw,72px);font-weight:700;color:#6a67f7;line-height:1">{{ o.n }}</div><div style="font-size:19px;line-height:1.5">{{ o.t }}</div></div></sc-for>
+      </div>
+      <div style="background:#fff;border:1px solid #cfd9dc;border-radius:28px;padding:clamp(24px,3vw,44px);box-sizing:border-box;max-width:16em"><p style="margin:0;font-family:'Lora',serif;font-style:italic;font-size:clamp(24px,3vw,38px);line-height:1.45">{{ cur.quote }}</p></div>
+      <a href="{{ nextHref }}" style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#6a67f7">↳ Next: {{ nextTitle }}</a>
+    </section>
+  </sc-if>
+
+  <div style="padding:0 clamp(20px,5.4vw,140px)"><dc-import name="Journal" section="creating" hint-size="100%,1px"></dc-import></div>
+  <sc-if value="{{ unlocked }}" hint-placeholder-val="{{ false }}"><footer data-screen-label="Notice" style="padding:clamp(64px,9vw,120px) clamp(20px,5.4vw,140px);padding-top:48px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-size:15px;line-height:1.65;max-width:30em;color:#55555c">The creative process, research and designs shown here belong to their author, Aleksandra Novaković, and the teams and companies she worked with. Please don’t copy, share or reuse them without her written permission.</p><a href="#" onClick="{{ lock }}" style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#6a67f7;align-self:flex-start">↳ Lock this page</a></footer></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;password&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;FlipFlop&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Access&quot;}}">
+class Component extends DCLogic {
+  state = { id: (location.hash || '').replace('#', ''), ok: (() => { if (window.__gate || /[?&]gate/.test(location.search)) return false; try { return localStorage.getItem('work-ok') === '1'; } catch (e) { return false; } })(), pw: '', err: '' };
+  componentDidMount() { this.reveal(); this._rv2 = setInterval(() => this.reveal(), 300); this._sc = () => this.reveal(); window.addEventListener('scroll', this._sc, { passive: true });
+    this._h = () => { this.setState({ id: (location.hash || '').replace('#', '') }); window.scrollTo(0, 0); }; window.addEventListener('hashchange', this._h); }
+  img(el, url) {
+    if (!el || el.dataset.u === (url || '')) return;
+    el.dataset.u = url || ''; el.innerHTML = '';
+    if (!url) return;
+    const i = document.createElement('img');
+    i.alt = ''; i.style.cssText = 'width:100%;display:block;background:#e9eef0';
+    i.onerror = () => { i.style.display = 'none'; };
+    i.src = url; el.appendChild(i);
+  }
+  reveal() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this._seen = this._seen || new WeakSet(); this._hid = this._hid || new Set();
+    const vh = window.innerHeight;
+    document.querySelectorAll('section > *, section > div > *, section > a > *, footer > *').forEach(el => {
+      if (this._seen.has(el) || el.tagName === 'DC-IMPORT' || el.closest('[data-nrv]')) return;
+      this._seen.add(el);
+      if (el.getBoundingClientRect().top < vh * 0.94) return;
+      const i = Array.prototype.indexOf.call(el.parentNode.children, el), d = Math.min(i, 5) * 90;
+      el.style.opacity = '0'; el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity .8s cubic-bezier(.2,.7,.2,1) ' + d + 'ms, transform .8s cubic-bezier(.2,.7,.2,1) ' + d + 'ms';
+      this._hid.add(el);
+    });
+    this._hid.forEach(el => {
+      if (!el.isConnected) { this._hid.delete(el); return; }
+      if (el.getBoundingClientRect().top < vh * 0.94) { el.style.opacity = '1'; el.style.transform = 'none'; this._hid.delete(el); }
+    });
+  }
+  componentDidUpdate() { this.reveal(); }
+  componentWillUnmount() { clearInterval(this._rv2); window.removeEventListener('scroll', this._sc); window.removeEventListener('hashchange', this._h); }
+  renderVals() {
+    const F = 'https://framerusercontent.com/images/';
+    const projects = [
+      { id: 'lineflow', kicker: 'Case study · Ag & Trading · 2026', title: 'LineFlow', tagline: 'An AI-powered business intelligence dashboard that highlights missed opportunities and reveals unexplored market potential.', value: '$80M potential value in missed business',
+        hero: F + 'MPWen6O63GmaUrpipXJaI6RgM.png?width=1920',
+        meta: [['Role', 'UX design, product, delivery'], ['Team', 'Agriculture, commodities, trading'], ['Toolkit', 'Figma Make, GitHub, Jira, Codex']],
+        sections: [
+          { h: 'The challenge', p: 'Could we turn fragmented data and inconsistent country-level processes into a clearer decision-support experience for commercial and operational teams? When I joined, the team had spent three months building. Requirements lived in Teams chats, decisions were made on instinct, and three separate pages pulled in different directions. My first priority was to bring the team back to the problem, before designing a single new screen.', items: [
+            { k: 'Goal 01', h: 'Understand demand', t: 'Show where demand exists, what is being missed, and where action is needed.' },
+            { k: 'Goal 02', h: 'Unlock value', t: 'Use structured data and dashboards to surface missed business opportunities, fast.' },
+            { k: 'Goal 03', h: 'Increase transparency', t: 'Help teams see opportunity across origin, freight and destination in one place.' }] },
+          { h: 'One person, three roles', p: 'AI is changing product roles. Designers spend more time problem solving, defining scope, shaping the data strategy and guiding delivery.', items: [
+            { k: 'Role', h: 'Product manager', t: 'Turning business needs into something the team could build: how data is collected, used and shared, and where processes differ by country.' },
+            { k: 'Role', h: 'UX designer', t: 'Understanding user needs and pain points. Designing workflows and dashboards for open-demand insight, and making AI feel useful and easy to adopt.' },
+            { k: 'Role', h: 'Delivery lead', t: 'A user-driven roadmap, alignment across business, data and dev, and a focused country case study before scaling.' }] },
+          { h: 'Starting point', p: 'Three months in, without me, the direction was unclear. So instead of refining what existed, I asked one question: are we solving the right problem? Research said no. The best next step was to remove the noise and refocus on the real need, interviewing users from each country to find repeating patterns, common goals, and how to collect unstructured data. The people inputting data are not the ones consuming it.', items: [] },
+          { h: 'Process', p: 'I didn’t start with AI. I started with the problem, the users and the business context, then used AI to move faster while staying aligned to the existing ecosystem.', items: [
+            { k: '01', h: 'Audit what exists', t: 'The app, the requirements, and the assumptions behind all three pages.' },
+            { k: '02', h: 'Align on the north star', t: 'Agreed the direction, the value proposition and how decisions get made.' },
+            { k: '03', h: 'Reframe the problem', t: 'Years of business know-how, turned into one sharp focus: open demand and missed business.' },
+            { k: '04', h: 'Research how users work', t: 'How they spot demand today, which tools they trust, and where decisions quietly die.' },
+            { k: '05', h: 'Enable short-term solutions', t: 'Captured data in a tool users already had: visibility now, instead of waiting for the perfect system.' },
+            { k: '06', h: 'Think long-term requirements', t: 'Business need, user need, requirement, dev work, wired into a clear doc and Jira stories.' },
+            { k: '07', h: 'Design the dashboard', t: 'Designed around decisions, not decoration.' },
+            { k: '08', h: 'Shape the AI experience', t: 'Data quality, availability and trust first, no magic-layer hand-waving.' },
+            { k: '09', h: 'Test, learn, scale', t: 'Testing with stakeholders now; user testing as the data matures.' }] },
+          { h: 'Direction', p: 'A view built to answer four questions: where is open demand, what business are we missing, which product lines need attention, and what can users act on next.', items: [
+            { k: 'Cut', h: 'Remove before adding', t: 'Instead of improving pages that weren’t solving the right problem, we removed noise and focused on the core value.' },
+            { k: 'Focus', h: 'Start with one country', t: 'One country as a case study: learning at a smaller scale before expanding.' },
+            { k: 'Quality', h: 'Data quality first', t: 'AI and dashboards are only useful if the data can be trusted.' },
+            { k: 'Tech', h: 'Make AI practical', t: 'Built around real decisions: what’s happening, where the opportunity is, what to do next.', img: F + '99WbLwjzEjsbbxrS7G5VZOXngFs.png?width=1090' }] },
+          { h: 'Roadmap', p: 'While the team improves data availability and quality, I’m working with the Product Owner on the next steps.', items: [
+            { k: 'Now', h: 'Expand data availability beyond the first country', t: '' },
+            { k: 'Next', h: 'Define the AI interface and interaction model', t: '' },
+            { k: 'Research', h: 'Shape the long-term data-collection strategy', t: '' },
+            { k: 'Workshop', h: 'Collect data without losing existing data', t: 'Then turn the outcome into quick Figma concepts and test the workflow in dev with users.' }] }
+        ],
+        outcomes: [{ n: '$80M', t: 'Potential revenue by understanding the open demand.' }, { n: '15+ → 1', t: 'More than 15 desks aligned on a single process.' }, { n: '8', t: 'Team members aligned on process and value proposition.' }],
+        quote: 'From a fragmented app with unclear direction to a focused product initiative grounded in user research, business value and data strategy.' },
+      { id: 'azimuth', kicker: 'Case study · Desktop to canvas app', title: 'Voyage Tracker', tagline: 'Reviving a 12-year-old desktop tool into a vessel tracking and analytics powerhouse.', value: 'Azimuth: from chaos to progress',
+        hero: F + '08mTR2njVP2UyANm8zrLAMQgMDo.png?width=2000',
+        meta: [['Product', 'Vessel tracking, shipping routes and port intelligence'], ['Scope', 'Reconceptualise a 20y old tool'], ['Tools', 'Zeroheight, Jira, Datadog']],
+        sections: [
+          { h: 'The context', p: 'The stakeholders’ desire was to implement all features simultaneously.', items: [
+            { k: '', h: 'Lipstick on a pig', t: 'Rebuilding only the interface of a 12-year-old desktop application.' },
+            { k: '', h: 'Usability challenges', t: 'The old app had severe UX problems that had to be solved first.' },
+            { k: '', h: 'First canvas-based app', t: 'No guidelines or components to accommodate the new challenges.' }] },
+          { h: 'Process: ideation', p: 'I begin each project by analysing the brief, aligning with stakeholders and establishing a clear value proposition.', items: [
+            { k: '01', h: 'Brief analysis', t: 'Align with stakeholders and set the value proposition.', img: F + 'PWyYa857o6dhJo81vFgAyc60X4.png?width=1400' },
+            { k: '02', h: 'Research', t: 'Focus groups, user interviews and HMW workshops to understand needs, pain points and constraints.', img: F + 'et5gyp8QZdJPVQcxv0TeK5yY8.png?width=1400' },
+            { k: '03', h: 'Competitive analysis', t: 'A heuristic evaluation of existing solutions to find gaps and prioritise impactful features.', img: F + 'zP3NA1jksXYNUhQ46oRurJYw.png?width=1200' },
+            { k: '04', h: 'User journeys', t: 'Mapping multiple paths to explore solutions from different perspectives, then choosing the simplest.', img: F + 'ZZnK80dHqUHK75tgbxW0A0.png?width=1200' },
+            { k: '05', h: 'Wireframes', t: 'Prioritising requirements with devs for technical feasibility, and presenting options to users and stakeholders.', img: F + 'XX322sTcmYJ6azHAQ78AQOm2kgU.png?width=1400' },
+            { k: '06', h: 'Quick prototyping', t: 'Interactive models on our design system, to align ideas, gain buy-in and raise funds.', img: F + 'nU5bAWjpUJpDDnogO4a2EqYtQu8.png?width=1400' }] },
+          { h: 'Process: requirements and design', p: '', items: [
+            { k: '07', h: 'Requirements', t: 'Gathered with product managers and a business analyst, mostly from a heuristic evaluation of the former app.', img: F + 'Kt2YGZIQSSC1qZGjlEuHDKUacs.png?width=1600' },
+            { k: '08', h: 'Information architecture', t: 'Guided the roadmap, balancing user and business needs. Where business priorities overshadowed users’, it showed where to improve next.', img: F + 'ArM4twuINkkMBQLPHVm10qnTO0.png?width=1200' },
+            { k: '09', h: 'User flows', t: 'Happy paths first, balancing time and budget, leaving room for later iterations.', img: F + 't6jGBuj8q6S1MpjRgAj7TUO4g4.png?width=1200' },
+            { k: '10', h: 'Wireframes', t: 'Balancing user preferences with fast technical delivery. Compromises were necessary; the process meant failing and succeeding fast.', img: F + 'Ld7GQIN3YepQcq9wVOWbWXbtEY.png?width=1600' },
+            { k: '11', h: 'Prototypes', t: 'Where wireframes lacked detail, interactive models for testing.', img: F + 'TzJvg4ZtXGQNfwdVngwzIkCOsp0.png?width=1200' },
+            { k: '12', h: 'Documentation', t: 'Annotations and guidelines in Zeroheight and Jira for seamless team communication.' }] },
+          { h: 'Process: testing and data', p: '', items: [
+            { k: '13', h: 'User testing', t: 'A low-engagement bi-weekly show and tell, plus Datadog analytics paired with qualitative sessions to find and address frustrations.', img: F + 'T8Jmg9qwWXIYpn91GNmFEHJQz5Q.png?width=1200' },
+            { k: '14', h: 'Metrics', t: 'I proposed usability tests (SUS and NPS). The Product Owner chose not to gather this feedback at an early stage, fearing the impact on budget decisions.', img: F + 'qLqOMBjCzFPbPyLedFSeEJ8VeY.png?width=1200' }] },
+          { h: 'How to deal with challenges 101', p: '', items: [
+            { k: 'Unstable team setup', h: 'Confusion into clarity', t: 'Frequent team changes caused knowledge gaps and delays. I built a RACI matrix and set up backups for critical positions, minimising downtime and keeping momentum.' },
+            { k: 'Misaligned priorities', h: 'One page for stakeholders and users', t: 'Stakeholders chased shiny objectives. I mapped an information architecture and phased roadmap, became the voice of the user, and reshaped budgets and timelines, so features shipped in the right logical order.' },
+            { k: 'Derailed meetings', h: 'Meetings that move', t: 'I drew hard boundaries, launched collaborative workshops and locked in a clear design process to protect user-validated solutions from shortcut syndrome.' },
+            { k: 'Canvas apps without support', h: 'Icons and components', t: 'Standardised every icon and documented do’s and don’ts in Zeroheight. With no components for canvas apps, I built the Azimuth Design Pattern Library as an interim fix and partnered with the Design System team for the long haul.' }] }
+        ],
+        outcomes: [{ n: '12+', t: 'Year-old desktop tool rebuilt as a canvas-based app.' }, { n: '1', t: 'Pattern library, shipped fast and ready to scale into the design system.' }],
+        quote: 'Azimuth proved team stability and clear roles are key to impactful, user-friendly design. Took the hits, fixed the problems, made things better.' },
+      { id: 'design-process', kicker: 'Process design · Change management · Strategy', title: 'I broke the design process…', tagline: 'So that I could come up with a better one.', value: '$2M+ saved on external tools',
+        hero: F + '34Snrf2HPm6lCHpLC0NO5MmH8.png?width=1920',
+        meta: [['Role', 'Senior product manager / UX/UI designer'], ['Focus', 'Process optimisation, technology evaluation'], ['Output', 'Design-first strategic bidding platform tool'], ['Value', '$2M+ saving on external tools']],
+        sections: [
+          { h: 'The challenge', p: 'Vibe coding was everywhere. Everyone had opinions. I decided to actually use it: to stress-test our ideation pipeline, pick the right tool for a real enterprise context, and prove with numbers where we should invest. Spoiler: not in a $500K external license. Our process was thorough (brief, research, wireframes, feasibility, hi-fi prototype, roadmap, sign-off) and also took two months before a decision, which was sometimes “actually, never mind”.', items: [
+            { k: 'Goal 1', h: 'Get to no faster', t: 'A quick, cheap failure beats an expensive, slow one.' },
+            { k: 'Goal 2', h: 'Show, don’t tell', t: 'Stakeholders don’t decide from decks. Give them something real to react to, early.' },
+            { k: 'Goal 3', h: 'Use what we built', t: 'Years of design system work should be leveraged, not replaced with something random.' }] },
+          { h: 'Six tools tested. My unsponsored verdict.', p: 'I went hands-on with every serious contender against our real design system and procurement reality. Later I connected some to the GitHub repo to use real design system components. Tools outside company restrictions gave much better results.', items: [
+            { k: 'Tried', h: 'Replit', t: 'Great for spinning up full-stack apps fast. A developer tool wearing an “anyone can use this” hat.' },
+            { k: 'Tried', h: 'v0 by Vercel', t: 'Fast, great for inspiration, but completely generic. Matching our design system felt impossible.' },
+            { k: 'Tried', h: 'Codex', t: 'Uses components well and the design is accurate, but is stubborn when a small change is needed.' },
+            { k: 'Tried', h: 'Copilot', t: 'Ignored the tokens and built something closer to a wireframe than a realistic prototype.' },
+            { k: 'Tried', h: 'Claude', t: 'Has its own sense of aesthetic and works well with Figma, but lives outside the design environment, so every output needs a round-trip back.' },
+            { k: 'My preference', h: 'Figma Make', t: 'Builds with our actual components, libraries and design language, and lets you step outside the container when needed. Still in beta. I’m betting on it anyway.' }] },
+          { h: 'Vibe coding + problem framing', p: 'Are we solving a real problem? Can we actually build this? If yes, the full process kicks in. If no, we’ve lost a day, not a month.', items: [
+            { k: '01', h: 'Problem framing', t: 'Partner with the business and end users to see the same problem from both perspectives.' },
+            { k: '02', h: 'Quick quick', t: 'The right prompt, maybe two wireframes, the right skills file. In a few hours, a working tool to test.' },
+            { k: '03', h: 'Go or no-go', t: 'Test my understanding and the feasibility. Show them we can do it, fast.' },
+            { k: '04', h: 'Keep the good parts', t: 'Research, feasibility checks, roadmap, estimates, now applied to ideas that have already earned them.' }] },
+          { h: 'A $500K decision, before a single line of real code', p: 'Agricultural commodity trading doesn’t wait. Merchants and originators set bids that need to be competitive without being reckless, with tools that are static, manual and reactive. The ask: build an internal bidding platform, or license similar tools at about $500K a year.', items: [
+            { k: 'Step 1', h: 'Prototypes in front of the people who’d use them', t: 'Merchants tried map versus grid views. Originators poked holes in the snapshot model. Data scientists validated the recalculation logic, sharing the Python tools they’d built.', img: F + 'eZz5TTV9mUxENJgrJgK4BjicMI.png?width=1600' },
+            { k: 'Step 2', h: 'Benchmarked the alternatives honestly', t: 'External tools were credible, and also expensive, rigid, and designed for a generic trader. The internal build case practically made itself.', img: F + 'NE5Dcw4joiyoocklE582fjcR7Y4.png?width=1400' },
+            { k: 'Step 3', h: 'Defined concepts collaboratively', t: 'Map mode for spatial scanning, grid mode for deep analysis. Role-based entitlements, real-time market influence zones, and snapshots and version history, because nobody needs another file called “Bids 2025-12-10”.', img: F + 'eYJ6htbXILkrFR2kE7z4caTc.png?width=1600' },
+            { k: 'Step 4', h: 'A roadmap leadership could act on', t: 'A delivery plan sequenced by dependency and impact. Stakeholders got numbers and timelines; the team got a logical design path.', img: F + 'ReFZAIm8BXOK9ZNtTVaDaR2dReI.png?width=1400' }] },
+          { h: 'Roadmap', p: '', items: [
+            { k: 'Foundations', h: 'Roles, entitlements, shared glossary', t: 'The unglamorous stuff that makes everything else possible.' },
+            { k: 'Core', h: 'Map mode and grid mode', t: 'Spatial for the quick scan, structured for the deep dive.' },
+            { k: 'Purpose', h: 'Live calculations, bid editing, real-time recalculation', t: 'Turning static reports into something you can act on.' },
+            { k: 'Collaboration', h: 'Snapshots, sharing, version history', t: 'Because “which version is the real one” causes real damage.' },
+            { k: 'Optimisation', h: 'Filters, persistence, guidance at scale', t: '5,000+ records, and users with wildly different comfort levels.' }] },
+          { h: 'What I’d do differently', p: 'Although we delivered fast and well, I wish some things were managed differently.', items: [
+            { k: '', h: '', t: 'It took 3 months to define which team would work on the project, without clear roles and responsibilities.' },
+            { k: '', h: '', t: 'It took 3 more months to get access to the tools we wanted.' },
+            { k: '', h: '', t: 'The delivery lead delegated all responsibilities to me without any official handshake or recognition.' },
+            { k: '', h: '', t: 'It took months and several devs’ help to resolve proxy and permission issues, so I could contribute with actual code rather than Figma-made components.' }] }
+        ],
+        outcomes: [{ n: '$2M+', t: 'External licensing costs avoided by an evidence-backed case for going internal.' }, { n: '$50k+', t: 'Saved from the faster ideation cycle alone.' }, { n: 'Days', t: 'From brief to stakeholder-facing prototype. Previously weeks to months.' }, { n: '3 roles', t: 'Merchants, originators, data scientists, involved from day one.' }],
+        quote: 'Vibe coding is a fantastic accelerant. It’s a terrible replacement for collaboration, and this is where we thrive. Unicorns don’t scale; clear roles are what let good work survive complexity.' }
+    ].map((p, i) => ({
+      ...p, bg: ['#d4f1f7','#ebffb0','#fff'][i % 3], thumbRef: el => this.img(el, p.hero), href: '#' + p.id, meta: p.meta.map(([k, v]) => ({ k, v })),
+      sections: p.sections.map((s, j) => ({ ...s, bg: ['#d4f1f7','#ebffb0','#fff'][(j + 1) % 3], items: s.items.map(it => ({ ...it, ref: el => this.img(el, it.img) })) }))
+    }));
+    const idx = projects.findIndex(p => p.id === this.state.id);
+    const cur = projects[idx];
+    const next = projects[(idx + 1) % projects.length];
+    const ok = this.state.ok;
+    const pass = this.props.password ?? 'FlipFlop';
+    return {
+      unlocked: ok, lock: e => { e.preventDefault(); try { localStorage.removeItem('work-ok'); } catch (e) {} history.pushState('', '', location.pathname); this.setState({ ok: false, id: '', pw: '' }); },
+      locked: !ok && !!cur, isIndex: !cur, isPost: ok && !!cur, pass,
+      projects, cur: cur || projects[0], heroRef: el => this.img(el, cur ? cur.hero : ''),
+      nextHref: next.href, nextTitle: next.title,
+      heroTopRef: el => this.img(el, 'https://framerusercontent.com/images/Ewwrs9IB2C8oiPCxmBMfQrl3Frg.png?lossless=1&width=1800'),
+      quotes: [{ q: '“Ale is a very talented Product Designer. Her designs were always clean, complete, and well-documented. […] She always came with big ideas and with the ability to execute on them.”', who: 'Andy McFee', role: 'Creative UX Leader, beqom' }, { q: 'She has a lot of creativity and so much positive energy! […] she was always constructive and provided a lot of creative ideas, taking into account the technical details needed for the implementation. And more importantly, she has the user in mind!', who: 'Benoit Gradit', role: 'Senior Application Programmer at Epic Games' }],
+      stats: [{ n: '$2M', t: 'saved by saying “no”. An underrated design skill.' }, { n: '$80M', t: 'enabled by designing the right thing.' }, { n: '5,231 h', t: 'about 2.5 years of listening to “one tiny suggestion…”' }],
+      pwError: this.state.err,
+      setPw: e => this.setState({ pw: e.target.value }),
+      unlock: e => { e.preventDefault(); if (this.state.pw.trim().toLowerCase() === String(pass).toLowerCase()) { try { localStorage.setItem('work-ok', '1'); } catch (e) {} this.setState({ ok: true, err: '' }); } else this.setState({ err: 'Not quite. Ask me and I’ll tell you.' }); },
+      back: () => { history.pushState('', '', location.pathname); this.setState({ id: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

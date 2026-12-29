@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./pop.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400&family=Lora:ital,wght@1,400&display=swap">
+<style>@keyframes bbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.bbT{animation:bbFloat 9s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.bbT{animation:none!important}}section[data-screen-label],footer[data-screen-label]{background:transparent!important}@keyframes bbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.bk{animation:bbFloat 9s ease-in-out infinite}.bk{cursor:pointer}.bk:not(.on) a{pointer-events:none}@media (min-width:640px){.bk.on{z-index:20;width:var(--w2)!important;height:var(--w2)!important;margin:calc((var(--w) - var(--w2)) / 2) 0 0 calc((var(--w) - var(--w2)) / 2)!important;animation-play-state:paused}}.bk.on .fl{transform:rotateY(180deg)}.bk:hover:not(.on){filter:brightness(1.04)}.bk:focus-visible{outline:3px solid #1f1d2b;outline-offset:6px}@media (prefers-reduced-motion:reduce){.bk{animation:none!important}}@media (max-width:639px){.shelf{display:grid;grid-template-columns:1fr 1fr;gap:20px}.bk{position:static!important;width:auto!important;height:auto!important;aspect-ratio:1;margin:0!important}}a:hover{color:#4b2fc4}h1,h2,h3{font-family:'DM Serif Display',serif!important;font-weight:400!important}a[style*='999px'],button{font-family:'IBM Plex Sans',sans-serif!important}body{margin:0;background:#c4e9f7}a{color:#202022;text-decoration:none}a:hover{color:#6a67f7}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6a67f7;outline-offset:3px}::selection{background:#dcdbff}</style>
+</helmet>
+<div style="min-height:100vh;background:#c4e9f7;color:#1f1d2b;font-family:'IBM Plex Sans',sans-serif;font-size:20px;line-height:1.65;-webkit-font-smoothing:antialiased">
+  <header data-site-nav="1" style="position:fixed;top:16px;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 clamp(16px,2.5vw,40px);pointer-events:none">
+    
+    <nav style="pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(60,40,120,.18);font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase">
+      <a href="Aleksandra Portfolio v5.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">About</a><a href="Reading.dc.html" style="background:#1f1d2b;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none">Read</a><a href="Travel.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Travel</a><a href="Work.dc.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Work</a>
+    </nav>
+    
+  </header>
+
+  <sc-if value="{{ isIndex }}" hint-placeholder-val="{{ true }}"><section data-screen-label="Intro" style="background:#c4e9f7;padding:clamp(64px,9vw,120px) clamp(20px,5.4vw,140px) clamp(32px,4vw,56px);padding-top:clamp(72px,10vw,150px);display:flex;flex-direction:column;gap:32px"><div class="bbT" style="margin-left:auto;margin-right:6%;width:min(640px,100%);aspect-ratio:1;box-sizing:border-box;background:#fff;border:clamp(8px,1vw,12px) solid #dcf76e;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;box-shadow:0 24px 54px rgba(60,40,120,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:14%;font-family:'IBM Plex Sans',sans-serif"><div style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#55555c">— Reading · {{ summary }}</div><h1 style="font-family:'DM Serif Display',serif;margin:0;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.06;letter-spacing:-.02em">What I’m reading</h1><p style="margin:0;font-weight:400;font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:none">Biographies, psychology, fiction, anything that helps me understand people. One note per book: when I read it, a score, and what stayed with me.</p></div></section></sc-if>
+  <main style="max-width:none;margin:0;padding:0 clamp(20px,5.4vw,140px) clamp(48px,6vw,80px);box-sizing:border-box">
+    <sc-if value="{{ isIndex }}" hint-placeholder-val="{{ true }}">
+      <section data-screen-label="Reading list" style="display:flex;flex-direction:column;gap:40px">
+        <div class="shelf" role="list" style="position:relative;min-height:400px">
+          <sc-for list="{{ books }}" as="b" hint-placeholder-count="0">
+            <div class="bk" role="listitem" tabindex="0" aria-label="{{ b.title }}, tap to turn over" data-sz="{{ b.sz }}" data-big="{{ b.big }}" style="position:absolute;left:0;top:0;width:160px;height:160px;display:block;color:#1f1d2b;text-decoration:none;perspective:900px;transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1);animation-duration:{{ b.dur }};animation-delay:{{ b.dly }}">
+              <div class="fl" style="position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)">
+                <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-sizing:border-box;border:clamp(5px,.6vw,8px) solid {{ b.bc }};background:{{ b.bg }};border-radius:{{ b.rad }};box-shadow:0 14px 30px rgba(60,40,120,.18);display:flex;align-items:center;justify-content:center;text-align:center;padding:14%;font-family:'IBM Plex Sans',sans-serif;font-size:12px;line-height:1.3">
+                  <span>{{ b.title }}</span><div ref="{{ b.ref }}" style="position:absolute;inset:0"></div>
+                </div>
+                <div style="position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-sizing:border-box;border:clamp(5px,.6vw,8px) solid #fff;background:{{ b.bg }};border-radius:{{ b.rad }};box-shadow:0 14px 30px rgba(60,40,120,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:15%">
+                  <div style="font-family:'DM Serif Display',serif;font-size:19px;line-height:1.1">{{ b.title }}</div>
+                  <div style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;line-height:1.4;opacity:.8">{{ b.author }} · {{ b.dateLabel }}</div>
+                  <span style="display:inline-flex;gap:4px"><sc-for list="{{ b.dots }}" as="d" hint-placeholder-count="5"><span style="width:7px;height:7px;border-radius:50%;box-sizing:border-box;border:1px solid #1f1d2b;background:{{ d.fill }}"></span></sc-for></span>
+                  <sc-if value="{{ b.hasComment }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.4;margin-top:4px">{{ b.excerpt }}</div></sc-if>
+                  <a href="{{ b.href }}" style="margin-top:6px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1f1d2b;border-bottom:1px solid #1f1d2b;text-decoration:none">Open ↗</a>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:0;font-size:16px;color:#55555c">Full shelf on <a href="https://www.goodreads.com/user/show/33310015" style="color:#4b2fc4;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px">Goodreads</a>.</p>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isPost }}" hint-placeholder-val="{{ false }}">
+      <article data-screen-label="Book post" style="max-width:760px;display:flex;flex-direction:column;gap:28px">
+        <a href="#" onClick="{{ back }}" style="font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#6a67f7">↳ All books</a>
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:0 28px;align-items:end">
+          <div style="aspect-ratio:2/3;background:#e9eef0;overflow:hidden"><div ref="{{ coverRef }}" style="width:100%;height:100%"></div></div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <h1 style="margin:0;font-weight:600;font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.015em">{{ cur.title }}</h1>
+            <div style="font-size:15px;color:#55555c;line-height:1.6">{{ cur.author }}</div>
+            <div style="font-size:15px;color:#55555c;line-height:1.6">{{ cur.dateLong }}</div>
+            <div style="display:flex;gap:6px;margin-top:8px"><sc-for list="{{ cur.dots }}" as="d" hint-placeholder-count="5"><span style="width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1px solid #6a67f7;background:{{ d.fill }}"></span></sc-for></div>
+          </div>
+        </div>
+        <sc-if value="{{ cur.hasComment }}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin:12px 0 0;font-weight:500;font-size:clamp(26px,3.4vw,42px);line-height:1.12;letter-spacing:-.01em;color:#202022">What stayed with me</h2>
+          <p style="margin:0;white-space:pre-wrap">{{ cur.comment }}</p>
+        </sc-if>
+      </article>
+    </sc-if>
+    <dc-import name="Journal" section="reading" hint-size="100%,1px"></dc-import>
+  </main>
+<section data-screen-label="Talk" style="position:relative;overflow:hidden;background:transparent;padding:clamp(40px,6vw,96px) clamp(20px,5.4vw,140px) clamp(80px,10vw,150px);display:flex;justify-content:center">
+    <div class="bbT pop" tabindex="0" style="position:relative;width:min(560px,90vw);aspect-ratio:1;box-sizing:border-box;background:#fcb8d8;border:clamp(8px,1vw,12px) solid #fff;border-radius:52% 48% 56% 44%/46% 54% 46% 54%;box-shadow:0 24px 54px rgba(60,40,120,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vw,32px);text-align:center;padding:12%">
+      <h2 style="font-family:'DM Serif Display',serif;margin:0;font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.02em">Got an idea? Let’s talk.</h2>
+      <a href="https://www.linkedin.com/in/anovakovic/" target="_blank" rel="noopener noreferrer" style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border-radius:999px;padding:14px 30px;display:inline-flex;text-decoration:none;transition:transform .3s,background .3s,color .3s" style-hover="transform:translateY(-2px);background:#fff;color:#1f1d2b">Get in touch</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { id: (location.hash || '').replace('#', ''), books: [] };
+  componentDidMount() {
+    this._bc = e => { const el = e.target.closest && e.target.closest('.bk'); document.querySelectorAll('.bk.on').forEach(x => { if (x !== el) x.classList.remove('on'); }); if (el && !e.target.closest('a')) el.classList.toggle('on'); }; document.addEventListener('click', this._bc); this._bk = e => { if (e.key === 'Escape') document.querySelectorAll('.bk.on').forEach(x => x.classList.remove('on')); else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('bk')) { e.preventDefault(); e.target.classList.toggle('on'); } }; document.addEventListener('keydown', this._bk); this._rs = () => { this._sk = ''; this.shelf(); }; window.addEventListener('resize', this._rs); this._h = () => { this.setState({ id: (location.hash || '').replace('#', '') }); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this._h);
+    import('./cms.js').then(m => { this._m = m; m.loadBooks().then(books => this.setState({ books })); });
+  }
+  componentDidUpdate() { this.paint(); this.shelf(); }
+  shelf() {
+    const f = document.querySelector('.shelf'); if (!f) return; const els = [...f.querySelectorAll('.bk')]; if (!els.length) return;
+    const W = f.clientWidth, key = els.length + ':' + W; if (this._sk === key) return; this._sk = key;
+    if (W < 640) { f.style.height = ''; return; }
+    let s = 29; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    const out = [], G = 64; let yF = 0, bot = 0;
+    els.forEach(e => {
+      const d = +e.dataset.sz, big = +e.dataset.big; let bx = 0, by = 1e9;
+      for (let k = 0; k < 40; k++) {
+        const x = rnd() * Math.max(0, W - d); let y = Math.max(0, yF);
+        for (const o of out) { const dx = x + d / 2 - o.cx, R = (d + o.d) / 2 + G; if (Math.abs(dx) < R) y = Math.max(y, o.cy + Math.sqrt(R * R - dx * dx) - d / 2); }
+        if (y < by) { by = y; bx = x; }
+      }
+      out.push({ cx: bx + d / 2, cy: by + d / 2, d });
+      e.style.left = bx.toFixed(0) + 'px'; e.style.top = by.toFixed(0) + 'px'; e.style.width = e.style.height = d + 'px'; e.style.setProperty('--w', d + 'px'); e.style.setProperty('--w2', big + 'px');
+      bot = Math.max(bot, by + d); yF = Math.max(yF, by - 90);
+    });
+    f.style.height = (bot + 80) + 'px';
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this._h); }
+  paint() {
+    const b = this.state.books.find(x => x.id === this.state.id);
+    if (this._cov && b) this.cover(this._cov, b); else if (this._cov) { this._cov.dataset.k = ''; this._cov.innerHTML = ''; }
+  }
+  isbn10(i13) {
+    if (!/^978\d{10}$/.test(i13)) return '';
+    const d = i13.slice(3, 12); let s = 0;
+    for (let k = 0; k < 9; k++) s += (10 - k) * +d[k];
+    const c = (11 - (s % 11)) % 11; return d + (c === 10 ? 'X' : c);
+  }
+  cover(el, b) {
+    if (!el || el.dataset.k === b.id) return;
+    el.dataset.k = b.id; el.innerHTML = '';
+    const img = document.createElement('img');
+    img.alt = ''; img.loading = 'lazy'; img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+    const i10 = this.isbn10(b.isbn || '');
+    const chain = [b.isbn && 'https://pictures.abebooks.com/isbn/' + b.isbn + '-us-300.jpg', b.isbn && 'https://covers.openlibrary.org/b/isbn/' + b.isbn + '-L.jpg?default=false', i10 && 'https://images-na.ssl-images-amazon.com/images/P/' + i10 + '.01.L.jpg', b.isbn && 'https://books.google.com/books/content?vid=ISBN' + b.isbn + '&printsec=frontcover&img=1&zoom=2'].filter(Boolean);
+    let n = 0, fell = false;
+    const search = () => {
+      const q = 'https://openlibrary.org/search.json?limit=1&fields=cover_i&title=' + encodeURIComponent(b.en || b.title) + '&author=' + encodeURIComponent(b.author);
+      fetch(q).then(r => r.json()).then(j => { const c = j.docs && j.docs[0] && j.docs[0].cover_i; if (c) { fell = true; img.src = 'https://covers.openlibrary.org/b/id/' + c + '-M.jpg'; } else img.style.display = 'none'; }).catch(() => { img.style.display = 'none'; });
+    };
+    const next = () => { if (n < chain.length) img.src = chain[n++]; else if (!fell) search(); else img.style.display = 'none'; };
+    img.onerror = next;
+    img.onload = () => { if (img.naturalWidth < 10) next(); };
+    el.appendChild(img); next();
+  }
+  renderVals() {
+    const cy = new Date().getFullYear();
+    const all = this.state.books.map(b => ({
+      ...b, title: b.en ? b.title + ' (' + b.en + ')' : b.title, ref: el => { if (el) this.cover(el, b); }, href: '#' + b.id,
+      dateLabel: b.exact ? b.date : 'shelved ' + b.y, dateLong: b.exact ? 'Read ' + b.date : 'On my shelf since ' + b.date,
+      dots: [1, 2, 3, 4, 5].map(n => ({ fill: n <= b.rating ? '#6a67f7' : 'transparent' })),
+      comment: b.note || '', hasComment: !!b.note
+    }));
+    const PAL = ['#ffffff', '#fcb8d8', '#dcf76e', '#b8eefc'], BGS = ['#fcb8d8', '#dcf76e', '#b8eefc', '#ffffff'], RAD = ['58% 42% 55% 45%/48% 56% 44% 52%', '46% 54% 42% 58%/55% 45% 55% 45%', '52% 48% 60% 40%/44% 58% 42% 56%', '42% 58% 48% 52%/52% 42% 58% 48%', '60% 40% 50% 50%/46% 54% 46% 54%'];
+    const books = [...all].sort((a, b) => (b.sort || '').localeCompare(a.sort || '')).map((b, i) => { const sz = [0, 100, 125, 160, 215, 300][b.rating || 3] + (i * 7 % 5) * 4; return { ...b, sz, big: Math.max(b.hasComment ? 340 : 240, sz + 90), bc: PAL[i % 4], bg: BGS[(i + 1) % 4], rad: RAD[i % 5], dur: (8 + (i * 3 % 5)) + 's', dly: '-' + ((i * 1.3) % 9).toFixed(1) + 's', excerpt: b.comment.length > 230 ? b.comment.slice(0, 227).trim() + '…' : b.comment }; });
+    const groups = [], now = all.filter(b => b.y === cy), older = all.filter(b => b.y !== cy);
+    if (now.length) groups.push({ label: String(cy), hasLabel: true, items: now });
+    if (older.length) groups.push({ label: '', hasLabel: false, items: older });
+    const rated = all.filter(b => b.rating);
+    const avg = rated.length ? (rated.reduce((s, b) => s + b.rating, 0) / rated.length).toFixed(2) : '–';
+    const cur = all.find(b => b.id === this.state.id);
+    return {
+      heroRef: el => { if (this._m) this._m.pic(el, 'https://images.pexels.com/photos/17161435/pexels-photo-17161435.jpeg?auto=compress&cs=tinysrgb&w=1800'); },
+      books, groups, cur: cur || all[0] || { dots: [], title: '', author: '', dateLong: '', comment: '', hasComment: false },
+      coverRef: el => { this._cov = el; this.paint(); },
+      isPost: !!cur, isIndex: !cur,
+      summary: all.length ? all.length + ' books, average rating ' + avg + '.' : '',
+      back: () => { history.pushState('', '', location.pathname); this.setState({ id: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

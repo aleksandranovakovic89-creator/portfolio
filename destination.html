@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./pop.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400&family=Lora:ital,wght@1,400&display=swap">
+<script src="./image-slot.js"></script>
+<style>@keyframes bbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.bbT{animation:bbFloat 9s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.bbT{animation:none!important}}section[data-screen-label],footer[data-screen-label]{background:transparent!important}a:hover{color:#4b2fc4}h1,h2,h3{font-family:'DM Serif Display',serif!important;font-weight:400!important}a[style*='999px'],button{font-family:'IBM Plex Sans',sans-serif!important}body{margin:0;background:#d7f2a8}a{color:#202022;text-decoration:none}a:hover{color:#6a67f7}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6a67f7;outline-offset:3px}::selection{background:#dcdbff}</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="d-tide" clipPathUnits="objectBoundingBox"><path d="M0,0.08 C0.15,-0.02 0.3,0.1 0.5,0.05 C0.7,0 0.86,0.1 1,0.04 L1,0.9 C0.84,1 0.7,0.93 0.5,0.97 C0.3,1 0.14,0.94 0,0.98 Z"></path></clipPath></defs></svg>
+<div style="min-height:100vh;background:#d7f2a8;color:#1f1d2b;font-family:'IBM Plex Sans',sans-serif;font-size:20px;line-height:1.65;-webkit-font-smoothing:antialiased">
+  <header data-site-nav="1" style="position:fixed;top:16px;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 clamp(16px,2.5vw,40px);pointer-events:none">
+    
+    <nav style="pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(60,40,120,.18);font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase">
+      <a href="index.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">About</a><a href="reading.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Read</a><a href="travel.html" style="background:#1f1d2b;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none">Travel</a><a href="work.html" style="color:#1f1d2b;border-radius:999px;padding:11px 18px;text-decoration:none" style-hover="background:#e9fbff">Work</a>
+    </nav>
+    
+  </header>
+
+  <main style="margin:clamp(56px,7vw,96px) 0 0;display:flex;flex-direction:column;gap:56px">
+    <div style="max-width:calc(760px + 2 * clamp(20px,5.4vw,140px));width:100%;margin:0;padding:0 clamp(20px,5.4vw,140px);box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+      <p style="margin:0;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:14px;line-height:1.6;color:#55555c"><a href="travel.html" style="color:#6a67f7;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px">Travel</a> <span style="padding:0 6px">/</span> <span>{{ title }}</span></p>
+      <h1 style="margin:0;font-weight:600;font-size:clamp(36px,5.2vw,68px);line-height:1.1;letter-spacing:-.015em">{{ title }}</h1>
+    </div>
+
+    <figure style="margin:0 clamp(20px,5.4vw,140px)"><div style="position:relative;max-width:1200px;aspect-ratio:16/9;background:#e9eef0;overflow:hidden;border-radius:28px"><div ref="{{ heroRef }}" style="position:absolute;inset:0"></div><sc-if value="{{ noData }}" hint-placeholder-val="{{ true }}"><image-slot id="{{ heroId }}" shape="rect" placeholder="Drop a photo"></image-slot></sc-if></div></figure>
+
+    <div style="max-width:calc(760px + 2 * clamp(20px,5.4vw,140px));width:100%;margin:0;padding:0 clamp(20px,5.4vw,140px);box-sizing:border-box;display:flex;flex-direction:column;gap:22px">
+      <div ref="{{ bodyRef }}" style="display:flex;flex-direction:column;gap:22px"></div>
+      <sc-for list="{{ paragraphs }}" as="p" hint-placeholder-count="0"><p style="margin:0">{{ p }}</p></sc-for>
+      <sc-if value="{{ hasBullets }}" hint-placeholder-val="{{ false }}">
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ bullets }}" as="b" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:14px 1fr;gap:0 10px;align-items:baseline"><span style="width:5px;height:5px;border-radius:50%;background:#6a67f7;transform:translateY(-3px)"></span><span>{{ b }}</span></li></sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{ closing }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-weight:500;font-size:22px;line-height:1.55">{{ closing }}</p></sc-if>
+      <sc-if value="{{ noGallery }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding-top:12px"><a href="{{ blogUrl }}" target="_blank" rel="noopener noreferrer" style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border-radius:999px;padding:14px 28px;display:inline-flex;text-decoration:none" style-hover="background:#6a67f7">See all photos →</a></p></sc-if><sc-if value="{{ noText }}" hint-placeholder-val="{{ false }}"><p style="margin:0;color:#55555c">This story isn't on the new site yet. <a href="{{ blogUrl }}" style="color:#6a67f7;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px">Read it on the blog</a>.</p></sc-if>
+    </div>
+
+    <div ref="{{ galRef }}" data-screen-label="Photos" style="width:100%;margin:0;padding:0 clamp(20px,5.4vw,140px);box-sizing:border-box;column-width:300px;column-gap:20px"></div>
+    <div style="width:100%;margin:0;padding:0 clamp(20px,5.4vw,140px);box-sizing:border-box;display:{{ phDisplay }};grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px">
+      <sc-for list="{{ photos }}" as="ph" hint-placeholder-count="0"><div style="position:relative;aspect-ratio:3/2;background:#e9eef0"><image-slot id="{{ ph.id }}" shape="rect" placeholder="Photo"></image-slot></div></sc-for>
+    </div>
+
+    <nav data-screen-label="Prev next" style="max-width:calc(760px + 2 * clamp(20px,5.4vw,140px));width:100%;margin:0;padding:0 clamp(20px,5.4vw,140px);box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px">
+      <a href="{{ prevHref }}" style="display:flex;flex-direction:column"><span style="font-size:14px;color:#55555c">‹ Previous</span><span style="font-size:20px;line-height:1.4">{{ prevTitle }}</span></a>
+      <a href="{{ nextHref }}" style="display:flex;flex-direction:column;text-align:right;margin-left:auto"><span style="font-size:14px;color:#55555c">Next ›</span><span style="font-size:20px;line-height:1.4">{{ nextTitle }}</span></a>
+    </nav>
+
+    <div data-screen-label="All destinations" style="max-width:calc(760px + 2 * clamp(20px,5.4vw,140px));width:100%;margin:0;padding:0 clamp(20px,5.4vw,140px);box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-weight:500;font-size:clamp(26px,3.4vw,42px);line-height:1.12;letter-spacing:-.01em;color:#202022">All destinations</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px">
+        <sc-for list="{{ all }}" as="d" hint-placeholder-count="18"><a href="{{ d.href }}" style="color:{{ d.color }}">{{ d.title }}</a></sc-for>
+      </div>
+      <p style="margin:12px 0 0;font-size:15px"><a href="https://www.bootsgosouth.com/" style="color:#6a67f7;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px">bootsgosouth.com</a></p>
+    </div>
+  </main>
+<section data-screen-label="Talk" style="position:relative;overflow:hidden;background:transparent;padding:clamp(40px,6vw,96px) clamp(20px,5.4vw,140px) clamp(80px,10vw,150px);display:flex;justify-content:center">
+    <div class="bbT pop" tabindex="0" style="position:relative;width:min(560px,90vw);aspect-ratio:1;box-sizing:border-box;background:#fcb8d8;border:clamp(8px,1vw,12px) solid #fff;border-radius:52% 48% 56% 44%/46% 54% 46% 54%;box-shadow:0 24px 54px rgba(60,40,120,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3vw,32px);text-align:center;padding:12%">
+      <h2 style="font-family:'DM Serif Display',serif;margin:0;font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.02em">Got an idea? Let’s talk.</h2>
+      <a href="https://www.linkedin.com/in/anovakovic/" target="_blank" rel="noopener noreferrer" style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1f1d2b;color:#fff;border-radius:999px;padding:14px 30px;display:inline-flex;text-decoration:none;transition:transform .3s,background .3s,color .3s" style-hover="transform:translateY(-2px);background:#fff;color:#1f1d2b">Get in touch</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { slug: 'nz-north-island', data: null, loaded: '' };
+  load() {
+    const slug = this.state.slug;
+    if (this.state.loaded === slug) return;
+    this.setState({ loaded: slug, data: null });
+    let loc = null; try { loc = (JSON.parse(localStorage.getItem('cms-dest-v2')) || []).find(x => x.id === slug && /^d\d/.test(x.id)); } catch (e) {}
+    if (loc) { this.setState({ data: { title: loc.title, text: loc.text || '', images: [], heroUrl: loc.hero || '' } }); return; }
+    fetch('./destinations/' + slug + '.json').then(r => r.ok ? r.json() : null).catch(() => null).then(async d => { if (!d) { try { const H = {"nz-north-island":"Op9YDHU8MtWATS3yCFDdemyzBJ0.jpg","adelaide-melbourne-gor":"UewhBT6OwevhgURTdGae0iGUQMY.jpeg","wa-australia":"0pAzBNZlD96CLWjpd1thjWBpbAw.jpeg","sydney":"A1xNKQ1XD5TJ6URgxVyPfRnLCA.jpg","atacama":"eSC6mnnOKfCmPrIFaCAvxxKopc.webp","el-chalten":"KOWd4Q2u1fzkgmHYPe6auPeM.jpg","el-calafate":"hRHdbU43RCfHZ9EWqMWlPZIRbHA.jpeg","ushuaia":"KQJ3imSAvV2sRieg7x2w5s1iho.jpeg","buenos-aires":"0WXDy15Hf1ogK2BozV75NOmfvY.jpeg","rio":"6vMH5KoRbIDHzeuFW89xAwGkLNE.jpeg","sardinia2025":"gLEvJsYU6cHUPzwGbaknx5tIo.jpg","burgundy":"RJkdmXYRk6TKEkWgJQt93kuqzAg.jpg","oman":"4U55ahMX9OcJu9nz6p2fA6nDI.jpg","dolomites":"coYqEzQ2JRBvmy26J5xSzBHbwo.jpg","maldives":"gD3RDYuSJERHPLZTJIforWz2NM.jpg"}; const all = await (await fetch('./content/framer-destinations.json')).json(); const f = all.find(x => x.id === slug); if (f) d = { title: f.title, text: f.text, images: [], heroUrl: H[slug] ? 'https://framerusercontent.com/images/' + H[slug] + '?width=1600' : '' }; } catch (e) {} } if (this.state.slug === slug) this.setState({ data: d }); });
+  }
+  componentDidUpdate() { this.load(); this.paint(); }
+  esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  inline(t) {
+    return this.esc(t).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" style="color:#6a67f7;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong style="font-weight:500">$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  }
+  md(text) {
+    const H = "margin:0;";
+    return text.split(/\n{2,}/).map(b => {
+      b = b.trim(); if (!b) return '';
+      if (b.startsWith('# ')) return '<h2 style="' + H + 'font-weight:500;font-size:clamp(26px,3.4vw,42px);line-height:1.12;letter-spacing:-.01em;color:#202022;margin-top:24px">' + this.inline(b.slice(2)) + '</h2>';
+      if (b.startsWith('## ')) return '<h3 style="' + H + 'font-weight:500;font-size:24px;line-height:1.45;margin-top:12px">' + this.inline(b.slice(3)) + '</h3>';
+      if (b.startsWith('### ')) return '<h4 style="' + H + 'font-weight:500;font-size:20px;line-height:1.5;margin-top:8px">' + this.inline(b.slice(4)) + '</h4>';
+      if (/^- /m.test(b)) return '<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">' + b.split('\n').map(l => '<li style="display:grid;grid-template-columns:14px 1fr;gap:0 10px"><span style="width:5px;height:5px;border-radius:50%;background:#6a67f7;margin-top:14px"></span><span>' + this.inline(l.replace(/^- /, '')) + '</span></li>').join('') + '</ul>';
+      return '<p style="margin:0">' + this.inline(b) + '</p>';
+    }).join('');
+  }
+  img(id, w) { return 'https://framerusercontent.com/images/' + id + '?width=' + w; }
+  paint() {
+    const d = this.state.data, key = this.state.slug + (d ? '1' : '0');
+    if (this._k === key) return;
+    if (!this._body || !this._gal || !this._hero) return;
+    this._k = key;
+    this._body.innerHTML = d ? this.md(d.text) : '';
+    this._gal.innerHTML = d ? d.images.slice(1).map(i => '<img src="' + this.img(i, 700) + '" srcset="' + this.img(i, 450) + ' 450w, ' + this.img(i, 700) + ' 700w, ' + this.img(i, 1100) + ' 1100w" sizes="(max-width:700px) 90vw, 340px" loading="lazy" decoding="async" alt="" style="width:100%;display:block;margin:0 0 20px;break-inside:avoid;background:#e9eef0;border-radius:20px">').join('') : '';
+    this._hero.innerHTML = d && (d.heroUrl || d.images[0]) ? '<img src="' + (d.heroUrl || this.img(d.images[0], 1600)) + '" fetchpriority="high" decoding="async" alt="" style="width:100%;height:100%;object-fit:cover;display:block">' : '';
+  }
+  componentDidMount() {
+    const read = () => { const h = (location.hash || '').slice(1); if (h) this.setState({ slug: h, loaded: '' }); window.scrollTo(0, 0); };
+    read(); window.addEventListener('hashchange', read); this.load();
+  }
+  renderVals() {
+    const list = [
+      ['nz-north-island','North Island, New Zealand'],['nz-south','South Island, New Zealand'],['adelaide-melbourne-gor','From Adelaide to Melbourne'],
+      ['atacama','Atacama'],['wa-australia','WA Australia'],['sydney','Sydney'],['el-chalten','El Chaltén'],['el-calafate','El Calafate'],
+      ['ushuaia','Ushuaia'],['buenos-aires','Buenos Aires'],['rio','Rio de Janeiro'],['sardinia2025','Sardegna'],['oman','Oman'],
+      ['burgundy','France'],['singapore-bali','Singapore and Bali'],['dolomites','Dolomites'],['maldives','Maldives'],['marrakech','Marrakech']
+    ];
+    const stories = {
+      'nz-north-island': {
+        paragraphs: [
+          'Caro diario,',
+          'che bella idea viaggiare con tutto programmato da cinque mesi.',
+          'Finché non decidi di passare dall’Isola Sud all’Isola Nord in traghetto. E il traghetto viene cancellato. E la compagnia ti offre come alternativa una data due settimane dopo, come se uno potesse semplicemente aspettare lì. Noi avevamo una macchina da restituire ad Auckland e un volo per la Polinesia Francese da prendere. Non proprio dettagli.',
+          'La mail l’abbiamo letta alle otto di sera, per il giorno dopo. Nel giro di un’ora avevamo fatto tutto: chiamato Snap per essere sicuri di poter restituire l’auto in un altro luogo, prenotato un volo per Wellington, scoperto che a Wellington non c’era più neanche una macchina disponibile per tutta la settimana, cambiato il volo, prenotato Auckland, trovato finalmente un’altra auto, scritto all’assicurazione e mandato le richieste di rimborso alla compagnia del traghetto.',
+          'Poi abbiamo chiuso le valigie un po’ tristi, perché Wellington ci sarebbe piaciuta. Ma ormai la questione era un’altra: salvare l’itinerario.',
+          'Con la nuova soluzione, per vedere il Tongariro avremmo dovuto guidare cinque ore il giorno dopo. L’abbiamo fatto. E siamo arrivati giusto in tempo per trovarlo sotto un cielo nuvoloso, che ci ha fatto capire subito una cosa: non era il giorno per sfidarci. Siamo andati alle piscine di Gollum e abbiamo fatto una ridge walk che, a me, onestamente non è sembrata affatto una ridge walk. Però va bene, i nomi servono anche a creare aspettative sbagliate.',
+          'Il giorno dopo dormivamo a Taupō, ma abbiamo deciso di riprovarci. Abbiamo preso lo zainetto porta Ari e ci siamo lanciati sulla Taranaki Falls Track: circa otto chilometri. Axel ha camminato da solo tutto il tempo. Giorni dopo gli ho chiesto quale fosse stata la sua giornata preferita in Nuova Zelanda, e lui ha risposto senza esitazione: quella della camminata sul vulcano. Paolo forse la ricorda in modo leggermente diverso, con Ari sulle spalle.',
+          'Mi è dispiaciuto non fare la Tongariro Alpine Crossing. Ma con i bambini sarebbe stato troppo. Troppo lungo, troppo impegnativo, troppo da adulti che vogliono dire di averlo fatto. In cambio, però, abbiamo avuto una giornata bellissima, con una visibilità rara, e quella sensazione di aver scelto bene invece che tanto.',
+          'La sera siamo andati a vedere le Huka Falls. Impressionanti. Più che belle, potenti. Acqua compressa, spinta, lanciata in avanti con una forza quasi eccessiva.',
+          'Taupō mi ha ricordato un po’ Nikko. Non tanto per il paesaggio in sé, quanto per l’atmosfera. Siamo stati ospiti di una famiglia che affittava la parte sotto di casa loro. È il mio tipo di Airbnb preferito: entri in una casa con rispetto, usi il loro giardino, attraversi i loro spazi senza l’impressione di stare consumando un prodotto turistico. Per un attimo vivi accanto a una vita vera.',
+          'Verso Rotorua ci siamo fermati a Wai-O-Tapu a vedere i geyser. Il Lady Knox ai bambini è piaciuto molto. A noi grandi un po’ meno, soprattutto quando abbiamo capito che la sua puntualità così teatrale dipendeva da una reazione chimica al sapone. I geyser, però, quel giorno eruttavano tantissimo. E con il vapore arrivava anche l’odore di zolfo, così forte che a tratti era quasi intollerabile. Sembrava di muoversi dentro qualcosa di vivo e insieme respingente.',
+          'Il giorno dopo abbiamo preso le mountain bike per girare nella Whakarewarewa Forest. È stato bellissimo. Axel da solo sulla sua bici, Ari seduto davanti sulla shotgun saddle. Io avevo prenotato per quattro ore, e meno male. Quelle foreste hanno il potere di farti sentire bene fisicamente, proprio nel corpo: terra, alberi, curve, movimento. Tutto molto semplice e tutto molto riuscito.',
+          'Nel pomeriggio siamo stati in un villaggio māori poco fuori Rotorua. Ci hanno accolti con la loro danza di benvenuto, ed è stato un momento potentissimo. I bambini guardavano impauriti e ipnotizzati. Io sentivo salire le lacrime.',
+          'Poi una ragazza ha parlato del ruolo delle donne nella cultura māori. Ha detto una frase che mi è rimasta addosso: se uccidi un uomo, muore un uomo. Se uccidi una donna, uccidi un’intera generazione. Mi ha colpita in pieno. Forse anche perché è impossibile ascoltare parole così senza pensare alle guerre di oggi, alla violenza cieca, alle bambine uccise prima ancora di poter diventare donne.',
+          'Poi ho scoperto che l’haka è stata inventata dalle donne. Per me è stata una rivelazione. Sentire quelle voci librarsi nell’aria, così forti, così piene, mi ha fatto venire i brividi. C’era una potenza antica ma lucidissima, qualcosa che non aveva bisogno di spiegarsi per farsi sentire.',
+          'Il giorno seguente ne ho vista un’altra, a Te Puia, ma è stata decisamente meno intensa. Più pulita, più ordinata, ma anche meno viva. Dopo lo spettacolo abbiamo mangiato una cena māori contemporanea, ed è stata fenomenale: anatra, short ribs morbidissime, agnello, carote, patate māori di vari tipi con il cocco, frutti di mare, le grandi cozze verdi e l’abalone.',
+          'Il giorno dopo io e Ari siamo tornati a Te Puia e abbiamo visto anche tre kiwi, imparando molto sulla loro conservazione: sono ancora a rischio e il lavoro per proteggerli è enorme. Paolo e Axel, invece, sono andati in una fish hatchery, e da quello che ho capito la loro esperienza è stata persino più intensa della nostra.',
+          'Nel pomeriggio ci siamo riuniti e siamo andati verso le Tarawera Falls. A due chilometri dall’arrivo, il ranger del parco ci ha praticamente cacciati fuori con le sirene accese perché non avevamo una specie di permesso necessario per attraversare la foresta. Così abbiamo perso tre ore. Eravamo davvero abbattuti. Il resto del pomeriggio l’abbiamo passato al parco giochi, che in viaggio è spesso il posto dove si finisce quando qualcosa va storto. E a volte è anche il posto che rimette tutti in ordine.',
+          'Dopo tre giorni a Rotorua era ora di spostarsi verso la Coromandel Peninsula. Lungo la strada ci siamo fermati a Putaruru, dove ho visto uno dei fiumi più limpidi che abbia mai visto. Poi Hobbiton. Paolo era felicissimo. Io, più che altro, sono rimasta colpita da tutto il lavoro invisibile dietro quel posto: tanto gusto, tanta precisione, immaginazione, cura del dettaglio.',
+          'Ripartiamo verso Coromandel mentre il sole tramonta. Guardo le sagome delle montagne all’orizzonte: irregolari, tutte diverse, come se qualcuno le avesse disegnate senza volerle mettere in ordine. A Hot Water Beach gente matta, un po’ come noi, scavava nella sabbia per infilarsi in buche piene d’acqua termale. Una scena buffa, molto umana, e molto difficile da non amare.',
+          'L’Isola Nord, meno drammatica della Sud, forse. Meno spettacolare in modo immediato. Ma piena di deviazioni, di correzioni rapide, di giornate salvate per un soffio, di luoghi che non ti travolgono subito e poi invece ti restano.'
+        ],
+        bullets: ['Il Tongariro con i bambini.','La bici nella foresta.','Le voci māori che mi fanno venire i brividi.','Il kiwi visto quasi al buio.','Le Huka Falls che spingono tutta quell’acqua senza tregua.','Hobbiton, che in mano ad altri sarebbe stato kitsch e invece no.','E quella sera in cui il traghetto ci ha cambiato i piani, ma non ci ha rovinato niente.'],
+        closing: 'Solo, ci ha costretti a muoverci in fretta. A decidere. A fidarci.'
+      }
+    };
+    const i = Math.max(0, list.findIndex(x => x[0] === this.state.slug));
+    const [slug, title] = list[i];
+    const prev = list[(i + list.length - 1) % list.length], next = list[(i + 1) % list.length];
+    const s = stories[slug];
+    const href = (x) => 'destination.html#' + x[0];
+    const D = this.state.data;
+    return {
+      bodyRef: el => { this._body = el; this.paint(); }, galRef: el => { this._gal = el; this.paint(); }, heroRef: el => { this._hero = el; this.paint(); },
+      noData: !D, phDisplay: D ? 'none' : 'grid',
+      title: (D && D.title) || title, heroId: 'dest-' + slug + '-hero',
+      paragraphs: !D && s ? s.paragraphs : [], bullets: !D && s ? s.bullets : [], hasBullets: !D && !!s, closing: !D && s ? s.closing : '', noText: !D && !s,
+      blogUrl: 'https://www.bootsgosouth.com/destinations/' + slug, noGallery: !!(D && D.images && !D.images.length),
+      photos: [1,2,3,4,5,6].map(n => ({ id: 'dest-' + slug + '-' + n })),
+      prevHref: href(prev), prevTitle: prev[1], nextHref: href(next), nextTitle: next[1],
+      all: list.map(x => ({ href: href(x), title: x[1], color: x[0] === slug ? '#6a67f7' : '#55555c' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
